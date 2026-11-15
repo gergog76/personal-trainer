@@ -29,6 +29,8 @@ def inside_blender():
     """A Blenderen belül fut: render + make_webp, a kész fájl útját kiírja."""
     import bpy
     scn = bpy.context.scene
+    # a fájlok Windowson készültek: a kimeneti útvonalban "\" van, ami Macen a fájlnév része lenne
+    scn.render.filepath = scn.render.filepath.replace('\\', '/')
     print('RENDER_START', bpy.data.filepath, scn.frame_start, scn.frame_end, flush=True)
     bpy.ops.render.render(animation=True)
     if 'make_webp.py' not in bpy.data.texts:
@@ -37,7 +39,7 @@ def inside_blender():
     ns = {'__name__': 'make_webp_module'}
     exec(bpy.data.texts['make_webp.py'].as_string(), ns)
     out, n, size = ns['make_animated_webp'](scn)
-    print('RENDER_WEBP', out, n, size, flush=True)
+    print('RENDER_WEBP\t%s\t%d\t%d' % (out, n, size), flush=True)
 
 
 def main():
@@ -73,8 +75,8 @@ def main():
                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
         webp = None
         for line in p.stdout.splitlines():
-            if line.startswith('RENDER_WEBP '):
-                webp = line.split(' ')[1]
+            if line.startswith('RENDER_WEBP\t'):
+                webp = line.split('\t')[1]          # az útvonalban lehet szóköz (pl. Google Drive mappa)
             elif line.startswith('RENDER_ERROR'):
                 print('   ' + line)
         if webp and os.path.exists(webp):

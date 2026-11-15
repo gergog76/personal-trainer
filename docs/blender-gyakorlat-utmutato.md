@@ -73,6 +73,9 @@ gyors próbaképek készülnek.
   - Mérve: a kettéosztott csontok (felső/alsó comb, felkar, alkar) között legfeljebb 25° csavarás lehet. Minden képkockán, minden gyakorlatra le kell futtatni.
   - A kéz kövesse az alkar természetes forgását, ne kényszerítsük a tenyér irányát.
   - Két ilyen hiba volt: a galamb combja (107°) és a karkörzés csuklója (179°).
+- [ ] **Nincs egy képkockás ugrás** (pl. a könyök átbillen, a kar „megbicsaklik”).
+  - Mérve: a csontok elfordulása képkockánként, az összes gyakorlatra; 25° fölött meg kell nézni.
+  - Példa: bird-dog, a felemelt kar könyöke egy képkocka alatt 14 cm-t ugrott.
 - [ ] **Erősen hajlított ízületeknél (térd, könyök) a testrészek nem hatolnak egymásba.**
   - Példa: galambnál a lábszár a saját combjába ment.
   - Mérve: belső pont próba (sugárparitás), 0 pont lehet a testen belül.
