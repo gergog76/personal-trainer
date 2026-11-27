@@ -12,18 +12,17 @@
       },
       {
         "exerciseId": "csipokorzes-oramutato-jarasaval-megegyezoen",
-        "quickRest": true
+        "quickRest": true,
+        "durationOverride": 40
       },
       {
         "exerciseId": "csipokorzes-oramutato-jarasaval-ellentetesen",
-        "quickRest": true
+        "quickRest": true,
+        "durationOverride": 40
       },
       {
-        "exerciseId": "csipohajlito-bemozgatas",
-        "quickRest": true
-      },
-      {
-        "exerciseId": "macska-teve-mozgas"
+        "exerciseId": "macska-teve-mozgas",
+        "durationOverride": 60
       }
     ],
     "main": [
