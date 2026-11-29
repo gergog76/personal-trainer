@@ -5,6 +5,7 @@
   "description": "Térdelj gyerekpózba: csípőd hátra a sarkad felé, alkarod a talajon előre nyújtva, könyököd derékszögben. Fogj egy gumiszalagot mindkét kezedbe, és húzd szét a lapockáid összehúzásával, majd engedd vissza kontrolláltan. A derekad és a törzsed közben ellazulva pihen, csak a felső hátad és a vállad dolgozik.",
   "subtitle": "gumiszalaggal",
   "image": "images/gyerekpozszalagszethuzas.webp",
+  "image_3d": "images/gumiszalag-szethuzas-gyermekpozban-3d.webp",
   "duration_sec": 40,
   "quick_rest_default": false,
   "mirror": false,

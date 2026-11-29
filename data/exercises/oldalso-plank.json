@@ -5,6 +5,7 @@
   "description": "Oldaladra fekve a bal könyököd pontosan a bal válladat alatt van. Emeld meg a csípőd, hogy a tested egyenes vonalban legyen fejtől bokáig. Ne engedd lecsúszni a csípőd.",
   "subtitle": "bal könyökön",
   "image": "images/oldalsoplank.webp",
+  "image_3d": "images/oldalso-plank-3d.webp",
   "quick_rest_default": false,
   "mirror": true,
   "legacy_pose_a": "<path d=\"M20 58 L20 45\"/><path d=\"M20 45 L50 50 L78 58\"/><circle cx=\"16\" cy=\"40\" r=\"6\"/>",

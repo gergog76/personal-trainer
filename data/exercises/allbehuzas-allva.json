@@ -1,0 +1,14 @@
+{
+  "name": "Állbehúzás állva",
+  "category": "main",
+  "equipment": [],
+  "description": "Állj egyenesen, a tekinteted előre néz, a vállaid lazák. Húzd be finoman az állad, mintha dupla tokát csinálnál – a fejed hátrafelé csúszik, nem billen le. Tarts egy-két másodpercet, majd lazíts. Apró, kontrollált mozgás legyen, ne erőltesd. Ha szédülsz vagy éles fájdalmat érzel, hagyd abba.",
+  "subtitle": "oldalnézet",
+  "quick_rest_default": false,
+  "mirror": false,
+  "sided": false,
+  "muscle_groups": [
+    "nyak"
+  ],
+  "image_3d": "images/allbehuzas-allva-3d.webp"
+}

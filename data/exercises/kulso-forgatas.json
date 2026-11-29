@@ -5,6 +5,7 @@
   "description": "Bal könyököd 90 fokban, szorosan a törzsedhez szorítva. Forgasd kifelé az alkarod (üres kézzel), mintha egy ajtót nyitnál, a könyököd közben a helyén marad. Lassan vissza.",
   "subtitle": "könyök a törzsön",
   "image": "images/kulsoforgatas.webp",
+  "image_3d": "images/kulso-forgatas-3d.webp",
   "quick_rest_default": false,
   "mirror": true,
   "legacy_pose_a": "<circle cx=\"40\" cy=\"12\" r=\"6\"/><path d=\"M40 18 L40 58\"/><path d=\"M40 26 L40 44\"/><path d=\"M40 44 L52 50\"/>",

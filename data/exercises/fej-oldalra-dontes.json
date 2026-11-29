@@ -4,6 +4,7 @@
   "equipment": [],
   "description": "Döntsd a fejed lassan oldalra (a füled a válladhoz közelít), majd vissza, váltott oldalra. Ne hajtsd előre a nyakad.",
   "image": "images/fejoldalradontes.webp",
+  "image_3d": "images/fej-oldalra-dontes-3d.webp",
   "duration_sec": 60,
   "quick_rest_default": false,
   "mirror": false,

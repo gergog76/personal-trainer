@@ -5,6 +5,7 @@
   "description": "Alkarok a talajon, könyök pont a váll alatt. Test egyenes vonal fejtől sarokig, a csípőd se ne süllyedjen, se ne emelkedjen túl magasra. Feszítsd meg a hasad és a farizmod.",
   "subtitle": "deszka tartás",
   "image": "images/plank.webp",
+  "image_3d": "images/plank-3d.webp",
   "quick_rest_default": false,
   "mirror": false,
   "legacy_pose_a": "<circle cx=\"14\" cy=\"30\" r=\"6\"/><path d=\"M20 32 L64 45\"/><path d=\"M25 34 L25 56\"/><path d=\"M64 45 L77 50\"/>",
