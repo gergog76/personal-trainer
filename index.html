@@ -527,6 +527,8 @@ window.addEventListener('unhandledrejection', function(e){
   let mainForRound = null;
   let ROUNDS_MIN = 1, ROUNDS_MAX = 5;
   let ROUNDS = 2;
+  // Melyik gyakorlatkép-készlet látszik: 'classic' (image) vagy '3d' (image_3d, ahol van).
+  let IMAGE_SET = 'classic';
   let WORK_SEC = 40, REST_SEC = 10, QUICK_REST_SEC = 5, ROUND_REST_SEC = 60, PREP_SEC = 10, BLOCK_TRANSITION_SEC = 10;
 
   // A gyakorlatok és edzésprogramok a data/trainings.json fájlból töltődnek be
@@ -540,12 +542,19 @@ window.addEventListener('unhandledrejection', function(e){
   // pedig a gyakorlatkönyvtár rekordja.
   // durOverride: a program-sor saját időtartama (mp) a gyakorlat alapideje helyett;
   // a sided gyakorlatnál mindkét oldalra érvényes.
+  // A gyakorlat képe a kiválasztott készlet szerint: 3D készletnél az image_3d
+  // (ha van), különben a klasszikus kép; a jobb oldalnál a klasszikus image_right.
+  function exerciseImage(exercise, right){
+    if (IMAGE_SET === '3d' && exercise.image_3d) return exercise.image_3d;
+    return right ? (exercise.image_right || exercise.image) : exercise.image;
+  }
+
   function expandBlockItem(blockItem, exercise, durOverride = blockItem.durationOverride){
     if (!exercise) return [];
     const base = {
       name: exercise.name,
       desc: exercise.description,
-      img: exercise.image,
+      img: exerciseImage(exercise, false),
       sub: exercise.subtitle,
       poseA: exercise.legacy_pose_a,
       poseB: exercise.legacy_pose_b,
@@ -560,7 +569,7 @@ window.addEventListener('unhandledrejection', function(e){
       const right = Object.assign({}, base, {
         name: base.name + (exercise.side_labels ? ' – ' + exercise.side_labels.right : ''),
         desc: exercise.description_switch || base.desc,
-        img: exercise.image_right || base.img,
+        img: exerciseImage(exercise, true),
         mirror: !!exercise.mirror,
       });
       // "swapSides": a program-sor felcseréli a sorrendet (előbb a jobb, utána a
@@ -681,6 +690,7 @@ window.addEventListener('unhandledrejection', function(e){
   function applyTrainingData(data){
     const exercisesById = data.exercises || {};
     const c = data.constants || {};
+    IMAGE_SET = c.image_set === '3d' ? '3d' : 'classic';   // az expandBlock előtt: a képek itt dőlnek el
 
     WORKOUTS = {};
     WORKOUT_ORDER = [];

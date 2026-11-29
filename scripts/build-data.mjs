@@ -85,6 +85,9 @@ function main() {
   // Az időzítő ebből tudja, melyik névhez van hangfájl; ahol nincs, élő
   // felolvasásra esik vissza. A hiányzók csak figyelmeztetést érdemelnek.
   data.audio = listAudio();
+  // A szerkesztő ebből tudja, mely képfájlok vannak már a repóban (hogy új feltöltés
+  // ne írjon felül egy hivatkozatlan, de meglévő képet).
+  data.images_on_disk = [...listImages()].sort();
   const have = new Set(data.audio);
   const missingAudio = new Set();
   for (const ex of Object.values(data.exercises)) {

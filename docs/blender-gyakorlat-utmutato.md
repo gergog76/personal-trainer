@@ -31,7 +31,7 @@ gyors próbaképek készülnek.
 6. **Csomagolás:** minden fájl becsomagolva, kiegészítők nélkül megnyitható, tiszta
    Blenderben próbarenderrel ellenőrizve.
 7. **Feltöltés** a Drive-mappába, renderelés a Macen.
-8. **WebP** készítése és beépítés az alkalmazásba (`images/<id>.webp`).
+8. **WebP** készítése és beépítés az alkalmazásba (a régi állóképek mellé, lásd lent: *Beépítés*).
 
 ## Kért javítások – minden új gyakorlatnál kifejezetten ellenőrizni
 
@@ -187,8 +187,8 @@ A piros keret azt jelzi, amit érdemes megnézni:
 
 ## Kimenet: animált WebP
 
-Az alkalmazás az `images/<id>.webp` képet `<img>` elemben jeleníti meg. Az animált WebP-t a
-böngészők `<img>`-ben is lejátsszák, így **kódmódosítás nem kell**, elég lecserélni a fájlt.
+Az alkalmazás a gyakorlat képét `<img>` elemben jeleníti meg. Az animált WebP-t a
+böngészők `<img>`-ben is lejátsszák, így a lejátszáshoz **kódmódosítás nem kell**.
 
 Minden a Blenderen belül történik, más program nem kell.
 
@@ -198,7 +198,29 @@ Minden a Blenderen belül történik, más program nem kell.
    végtelenítve lejátszódó animált WebP fájlba fűzi: `render/<id>.webp`.
    - A forrása: [blender-make-webp.py](blender-make-webp.py).
    - A `.blend` fájlba szövegként be van töltve.
-3. A kész fájl az alkalmazás `images/<id>.webp` helyére kerül.
+3. A kész fájl beépítése: lásd az alábbi *Beépítés* részt (a régi képet **nem** írjuk felül).
+
+### Beépítés: képkészlet (a régi állóképek megmaradnak)
+
+Minden gyakorlatnak két képe lehet: a **klasszikus** (`image`, a régi állókép) és a **3D**
+(`image_3d`, a renderelt animáció). A kettő közül a `data/constants.json` `image_set` értéke
+(`"classic"` vagy `"3d"`) dönt; a szerkesztő fejlécében a **Képek: Klasszikus | 3D** kapcsolóval
+állítható, a Mentés commitolja. Ahol egy gyakorlatnak nincs 3D képe, a klasszikus látszik, így a
+régi képek bármikor visszaválthatók.
+
+1. A kész `.webp`-ket az **eredeti nevükkel** az `images-incoming/` mappába kell tölteni
+   (commit + push a `dev` ágra, vagy a GitHub „Add file → Upload files" funkciójával).
+2. A párosítást és a beépítést a `scripts/match-3d-images.mjs` végzi:
+   ```
+   node scripts/match-3d-images.mjs                      # javaslat kiírása, nem módosít
+   node scripts/match-3d-images.mjs --write mapping.json # mentés átnézésre (a bizonytalanok üresek)
+   node scripts/match-3d-images.mjs --apply mapping.json # beépítés: images/<gyakorlat-id>-3d.webp + image_3d
+   ```
+   A fájlnév ékezet- és kötőjel-érzéketlenül egyezhet a gyakorlat id-jével, nevével vagy a régi
+   képfájl nevével. A beépítés a fájlt `images/<gyakorlat-id>-3d.webp` néven az `images/` mappába
+   teszi, és beírja az `image_3d` mezőt; a régi `image` és a régi fájl érintetlen.
+3. `node scripts/build-data.mjs`, majd commit. Egy-egy kép a szerkesztő gyakorlat-ablakában, a
+   **3D kép** mezőben is feltölthető (animált képre 3 MB-os korláttal).
 
 **Méret:** 800×800 képpont, 24 fps, 5 s: kb. 2 MB. A mostani állóképek 20–60 kB-osak.
 Ha ez sok, csökkenthető a felbontás (pl. 600×600) vagy a minőség.
