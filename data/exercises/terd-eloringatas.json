@@ -1,0 +1,15 @@
+{
+  "name": "Térd előringatás",
+  "category": "main",
+  "equipment": [],
+  "description": "Támaszkodj a térdeidre és a kezeidre a talajon. Ringasd a testedet lassan előre, majd hátra, a gerinced finoman kövesse a mozgást. Kis, kontrollált mozgás legyen, a nyakad maradjon laza.",
+  "subtitle": "térdelő támasz",
+  "quick_rest_default": false,
+  "mirror": false,
+  "sided": false,
+  "muscle_groups": [
+    "also-hat",
+    "has"
+  ],
+  "image_3d": "images/terd-eloringatas-3d.webp"
+}

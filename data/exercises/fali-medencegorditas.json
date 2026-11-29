@@ -1,0 +1,16 @@
+{
+  "name": "Fali medencegördítés",
+  "category": "main",
+  "equipment": [],
+  "description": "Feküdj hanyatt a fal mellett, a lábaid a falon, a térdeid behajlítva. Gördítsd fel a medencédet a talajról, csigolyáról csigolyára, ameddig kényelmes, majd ugyanilyen lassan gördítsd vissza. Ne emeld a vállaidat és a fejedet.",
+  "subtitle": "hanyatt fekve, lábak a falon",
+  "quick_rest_default": false,
+  "mirror": false,
+  "sided": false,
+  "muscle_groups": [
+    "also-hat",
+    "csipo",
+    "has"
+  ],
+  "image_3d": "images/fali-medencegorditas-3d.webp"
+}

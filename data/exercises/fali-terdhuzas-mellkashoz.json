@@ -1,0 +1,15 @@
+{
+  "name": "Fali térdhúzás mellkashoz",
+  "category": "main",
+  "equipment": [],
+  "description": "Állj háttal a falnak, a hátad és a feneked a falon. Emeld fel az egyik térded, fogd át a kezeiddel, és húzd finoman a mellkasod felé. Tarts egy kis szünetet, engedd le, majd váltsd a lábat. A hátad végig a falon marad.",
+  "subtitle": "háttal a falnak, állva",
+  "quick_rest_default": false,
+  "mirror": false,
+  "sided": false,
+  "muscle_groups": [
+    "csipo",
+    "also-hat"
+  ],
+  "image_3d": "images/fali-terdhuzas-mellkashoz-3d.webp"
+}

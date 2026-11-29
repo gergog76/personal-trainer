@@ -1,0 +1,15 @@
+{
+  "name": "Fali medencebillentés tarkófogással",
+  "category": "main",
+  "equipment": [],
+  "description": "Állj háttal a falnak, kezeid a tarkódon, a könyöködet nyisd ki oldalra, a térded enyhén hajlítva. Nyomd a derekadat a falhoz a medencéd hátrabillentésével, tarts 2–3 másodpercet, majd engedd el. Kis, kontrollált mozgás legyen.",
+  "subtitle": "háttal a falnak, kéz a tarkón",
+  "quick_rest_default": false,
+  "mirror": false,
+  "sided": false,
+  "muscle_groups": [
+    "has",
+    "also-hat"
+  ],
+  "image_3d": "images/fali-medencebillentes-tarkofogassal-3d.webp"
+}
