@@ -4,6 +4,7 @@
   "equipment": [],
   "description": "Állva, lassú, kontrollált lépésekkel emeld egy kicsit magasabbra a térded helyben járás közben, hogy bemozgasd a csípőt.",
   "image": "images/csipohajlitobemozgatas.webp",
+  "image_3d": "images/csipohajlito-bemozgatas-3d.webp",
   "duration_sec": 20,
   "quick_rest_default": false,
   "mirror": false,

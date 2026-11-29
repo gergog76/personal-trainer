@@ -6,6 +6,7 @@
   "description_switch": "Válts oldalt...",
   "subtitle": "",
   "image": "images/oldalso-labemeles.webp",
+  "image_3d": "images/oldalso-labemeles-3d.webp",
   "duration_sec": null,
   "quick_rest_default": false,
   "mirror": true,

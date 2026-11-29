@@ -4,6 +4,7 @@
   "equipment": [],
   "description": "Állva vagy féltérdelésben told enyhén előre a csípőd, amíg érzed a nyúlást a bal csípő elején.",
   "image": "images/csipohajlitonyujtas.webp",
+  "image_3d": "images/csipohajlito-nyujtas-3d.webp",
   "duration_sec": 35,
   "quick_rest_default": false,
   "mirror": false,

@@ -5,6 +5,7 @@
   "description": "Feküdj a jobb oldaladra, alul lévő karodon támaszd meg a fejed. A bal könyököd hajlítsd 90 fokban, szorítsd a törzsedhez, egy könnyű súlyzót fogj a bal kezedben. Emeld a súlyzót felfelé úgy, hogy a könyököd a helyén marad, majd lassan engedd vissza.",
   "subtitle": "oldalt fekve",
   "image": "images/kulsoforgatassulyzoval.webp",
+  "image_3d": "images/kulso-forgatas-sulyzoval-3d.webp",
   "quick_rest_default": false,
   "mirror": true,
   "legacy_pose_a": "<path d=\"M14 55 L50 55\"/><circle cx=\"10\" cy=\"50\" r=\"6\"/><path d=\"M40 55 L40 42\"/><path d=\"M40 42 L40 30\"/><circle cx=\"40\" cy=\"27\" r=\"3\"/>",

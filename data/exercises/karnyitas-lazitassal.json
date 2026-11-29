@@ -1,0 +1,15 @@
+{
+  "name": "Karnyitás lazítással",
+  "category": "main",
+  "equipment": [],
+  "description": "Állj egyenesen, karjaid lazán a tested mellett. Nyisd ki a karjaidat oldalra, vállmagasságig, mintha kitárnád a mellkasod. Tarts egy kis szünetet nyitott helyzetben, a vállaid maradjanak lazák, a lapockáid finoman húzódjanak hátra. Majd lassan engedd vissza a karjaidat, és lazíts.",
+  "subtitle": "kitárt karral",
+  "quick_rest_default": false,
+  "mirror": false,
+  "sided": false,
+  "muscle_groups": [
+    "mellkas",
+    "vall"
+  ],
+  "image_3d": "images/karnyitas-lazitassal-3d.webp"
+}

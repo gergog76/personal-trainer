@@ -12,18 +12,17 @@
       },
       {
         "exerciseId": "csipokorzes-oramutato-jarasaval-megegyezoen",
-        "quickRest": true
+        "quickRest": true,
+        "durationOverride": 40
       },
       {
         "exerciseId": "csipokorzes-oramutato-jarasaval-ellentetesen",
-        "quickRest": true
+        "quickRest": true,
+        "durationOverride": 40
       },
       {
-        "exerciseId": "csipohajlito-bemozgatas",
-        "quickRest": true
-      },
-      {
-        "exerciseId": "macska-teve-mozgas"
+        "exerciseId": "macska-teve-mozgas",
+        "durationOverride": 60
       }
     ],
     "main": [
@@ -95,10 +94,16 @@
     ],
     "roundRest": [
       {
-        "exerciseId": "talp-hengerezes"
+        "exerciseId": "allbehuzas-allva",
+        "durationOverride": 60
       },
       {
-        "exerciseId": "hatso-comb-hengerezes"
+        "exerciseId": "angyal-szabadon",
+        "durationOverride": 60
+      },
+      {
+        "exerciseId": "karnyitas-lazitassal",
+        "durationOverride": 60
       }
     ]
   }

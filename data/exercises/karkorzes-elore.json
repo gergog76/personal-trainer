@@ -4,6 +4,7 @@
   "equipment": [],
   "description": "Állj egyenesen, és körözz mindkét karoddal nagy, kontrollált mozdulatokkal előre. Lazítsd be a vállad.",
   "image": "images/karkorzeselore.webp",
+  "image_3d": "images/karkorzes-elore-3d.webp",
   "duration_sec": 20,
   "quick_rest_default": false,
   "mirror": false,

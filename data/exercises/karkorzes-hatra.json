@@ -4,6 +4,7 @@
   "equipment": [],
   "description": "Folytasd, most hátrafelé körözz mindkét karoddal nagy, kontrollált mozdulatokkal. Lazítsd be a vállad.",
   "image": "images/karkorzeshatra.webp",
+  "image_3d": "images/karkorzes-hatra-3d.webp",
   "duration_sec": 20,
   "quick_rest_default": true,
   "mirror": false,

@@ -72,7 +72,7 @@ constants: { work_sec, rest_sec, quick_rest_sec, round_rest_sec, prep_sec,
 exercises: {
   "<slug-id>": {
     name, category ("warmup"|"main"|"cooldown"), equipment: [],
-    description, image, duration_sec?, subtitle?, quick_rest_default,
+    description, image, image_3d?, duration_sec?, subtitle?, quick_rest_default,
     mirror, sided, side_labels?: {left, right}, description_switch?,
     image_right?, muscle_groups: [...],
     legacy_pose_a/b? (old inline SVG stick-figure poses, superseded by images),
@@ -191,6 +191,22 @@ is missing, the app falls back to live speech.
   (the row is dropped / the variant chain gets shorter; the first remaining variant becomes the
   base). Replacement candidates keep the chain's `sided` consistency. Nothing is committed until
   Save; image and `audio/` files are not deleted automatically.
+- **Image sets (classic ↔ 3D)**: an exercise can carry `image` (the classic still, never deleted) and
+  `image_3d` (the rendered animated WebP, file name `images/<exercise-id>-3d.webp`). `constants.image_set`
+  (`"classic"` default | `"3d"`) selects which one shows; where an exercise has no `image_3d` the classic image
+  shows, and if there is none either, `images/default.webp`. The rule lives in `exerciseImage()` (`index.html`) and
+  `exImage()` (`szerkeszto.html`). The editor header has a **Képek: Klasszikus | 3D** switch (saved with the dataset)
+  and the exercise dialog has two image fields. The editor never overwrites a file already in the repo
+  (`images_on_disk` list in the generated `trainings.json`). Bulk import: put the renders (any file names) into
+  `images-incoming/`, run `node scripts/match-3d-images.mjs` (suggest / `--write mapping.json` / `--apply mapping.json`);
+  see `docs/blender-gyakorlat-utmutato.md`. Animated 3D images are 1–5 MB each (`images-incoming/` ≈ 100 MB).
+- **Caching of images/audio**: `netlify.toml` gives `/images/*` and `/audio/*` a one-year `immutable` Cache-Control.
+  To keep replaced files fresh, `scripts/build-data.mjs` hashes every file in `images/` and `audio/`
+  (`asset_versions: { "images/x.webp": "<8 hex>" }` in the generated `trainings.json`) and the apps request
+  `path?v=<hash>` (`assetUrl()` in `index.html` / `szerkeszto.html`; the stored data keeps plain paths). A file with
+  no hash (just uploaded, not built yet) is requested without `?v`. `trainings.json` and the HTML stay revalidated.
+  The timer also prefetches the next (up to two different) exercise images (`prefetchUpcomingImages`), not the whole
+  workout. No service worker / offline mode.
 - Image upload: resized client-side to a webp Blob (jpeg fallback), staged in `pendingImages`,
   committed as a real file in `images/` on save. No `data:` URLs — the record only ever holds
   a path.

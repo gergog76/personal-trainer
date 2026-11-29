@@ -8,6 +8,7 @@
   "description_switch": "Válts oldalt",
   "subtitle": "",
   "image": "",
+  "image_3d": "images/talp-hengerezes-3d.webp",
   "duration_sec": 40,
   "quick_rest_default": false,
   "mirror": true,

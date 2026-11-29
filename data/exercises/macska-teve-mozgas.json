@@ -4,6 +4,7 @@
   "equipment": [],
   "description": "Négykézláb, kezek a váll, térdek a csípő alatt. Lassan, kontrolláltan domborítsd, majd homorítsd a hátad, a fájdalommentes tartományon belül maradva.",
   "image": "images/macskateve.webp",
+  "image_3d": "images/macska-teve-mozgas-3d.webp",
   "duration_sec": 40,
   "quick_rest_default": false,
   "mirror": false,

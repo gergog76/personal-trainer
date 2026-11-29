@@ -4,6 +4,7 @@
   "equipment": [],
   "description": "Kezeidet hátul összekulcsolva emeld kissé felfelé, nyisd ki a mellkasod. Tartsd lazán, ne erőltesd a vállad.",
   "image": "images/keztartashatulosszekulcsolva.webp",
+  "image_3d": "images/keztartas-hatul-osszekulcsolva-3d.webp",
   "duration_sec": 45,
   "quick_rest_default": false,
   "mirror": false,

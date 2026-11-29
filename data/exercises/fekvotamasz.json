@@ -5,6 +5,7 @@
   "description": "Tenyerek vállszélességben, test egyenes vonalban fejtől sarokig. Ereszkedj le, amíg a mellkasod majdnem éri a talajt, majd told vissza magad. Figyelj, hogy a csípőd ne süllyedjen be. Nehezebb esetben térdelt fekvőtámasz.",
   "subtitle": "csípő stabilan",
   "image": "images/fekvotamasz.webp",
+  "image_3d": "images/fekvotamasz-3d.webp",
   "quick_rest_default": false,
   "mirror": false,
   "legacy_pose_a": "<circle cx=\"18\" cy=\"26\" r=\"6\"/><path d=\"M24 30 L60 44\"/><path d=\"M28 32 L28 58\"/><path d=\"M60 44 L76 50\"/>",

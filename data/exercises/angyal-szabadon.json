@@ -1,0 +1,15 @@
+{
+  "name": "Angyal szabadon",
+  "category": "main",
+  "equipment": [],
+  "description": "Állj egyenesen, karjaid lazán oldalt, kissé eltartva a törzstől. Emeld a karjaidat nagy ívben oldalra és a fejed fölé, ahogy a hóangyalnál, majd lassan engedd vissza. Közben a bordák ne emelkedjenek ki, a derekad ne homorodjon be, a vállaid maradjanak lent. Lassan, kontrolláltan mozogj.",
+  "subtitle": "szabadon állva",
+  "quick_rest_default": false,
+  "mirror": false,
+  "sided": false,
+  "muscle_groups": [
+    "vall",
+    "felso-hat"
+  ],
+  "image_3d": "images/angyal-szabadon-3d.webp"
+}

@@ -5,6 +5,7 @@
   "description": "Állj egyenes háttal, a gumiszalagot fogd mindkét kézzel magad előtt, karod nyújtva vállmagasságban. Húzd szét a szalagot úgy, hogy a könyököd hátrafelé húzod, közben a lapockáid összehúzod. Tarts 2 másodpercet, majd lassan engedd vissza.",
   "subtitle": "gumiszalaggal",
   "image": "images/lapockaosszehuzas.webp",
+  "image_3d": "images/lapocka-osszehuzas-allva-3d.webp",
   "quick_rest_default": false,
   "mirror": false,
   "legacy_pose_a": "<circle cx=\"40\" cy=\"14\" r=\"6\"/><path d=\"M40 20 L40 50\"/><path d=\"M24 26 L56 26\"/><path d=\"M24 26 L14 26\"/><path d=\"M56 26 L66 26\"/>",

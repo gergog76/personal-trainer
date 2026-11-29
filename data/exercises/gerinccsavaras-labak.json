@@ -6,6 +6,7 @@
   "description_switch": "Válts oldalt...",
   "subtitle": "",
   "image": "images/gerinccsavaras-labak.webp",
+  "image_3d": "images/gerinccsavaras-labak-3d.webp",
   "duration_sec": 30,
   "quick_rest_default": false,
   "mirror": true,

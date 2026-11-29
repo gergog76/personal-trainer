@@ -4,6 +4,7 @@
   "equipment": [],
   "description": "Ülj a sarkadra, karod nyújtsd előre a talajon, homlokod a talaj felé. Csak annyira hajolj előre, amennyire kényelmes – ha az előrehajlás kellemetlen, hagyd ki.",
   "image": "images/gyerekpoz.webp",
+  "image_3d": "images/gyerekpoz-3d.webp",
   "duration_sec": 45,
   "quick_rest_default": false,
   "mirror": false,

@@ -208,6 +208,11 @@
   .auth-remember input{ width:auto; }
   .del-note{ font-size:12px; color:var(--text-dim); margin-top:10px; line-height:1.45; }
 
+  .seg{ display:inline-flex; align-items:center; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:var(--surface-2); }
+  .seg .seg-label{ font-size:11px; color:var(--text-dim); padding:0 8px; }
+  .seg button{ background:none; border:none; border-left:1px solid var(--line); color:var(--text-dim); cursor:pointer; font-size:12.5px; padding:6px 10px; }
+  .seg button.on{ background:var(--accent-deep); color:#fff; font-weight:600; }
+  .seg button:hover:not(.on){ color:var(--text); }
   .toast{
     position:fixed; bottom:20px; left:50%; transform:translateX(-50%);
     background:var(--surface-3); border:1px solid var(--line); border-radius:8px;
@@ -247,6 +252,11 @@
   <h1>Edzés-szerkesztő</h1>
   <div class="status" id="statusEl">Betöltés…</div>
   <div style="display:flex; gap:8px;">
+    <div class="seg" id="imgSet" title="Melyik képkészlet látszik az időzítőben és a szerkesztőben (a Mentés commitolja)">
+      <span class="seg-label">Képek</span>
+      <button type="button" data-set="classic">Klasszikus</button>
+      <button type="button" data-set="3d">3D</button>
+    </div>
     <button class="btn" id="btnExercises">Gyakorlatok</button>
     <button class="btn" id="btnReload">Frissítés</button>
     <button class="btn primary" id="btnSave" disabled>Mentés</button>
@@ -451,16 +461,32 @@ function imagePathsInUse(){
   for (const ex of Object.values(data.exercises || {})){
     if (ex.image) s.add(ex.image);
     if (ex.image_right) s.add(ex.image_right);
+    if (ex.image_3d) s.add(ex.image_3d);
   }
   return s;
 }
 
-// Szabad kép-útvonalat választ egy alapnév köré (ütközésnél rövid utótag).
-function freeImagePath(base, ext = 'webp'){
-  const slug = slugify(base) || 'kep';
-  const used = imagePathsInUse();
+// Képkészlet: "classic" (image) vagy "3d" (image_3d, ahol van). Ugyanaz a szabály,
+// mint az időzítőben (index.html, exerciseImage): hiányzó 3D képnél a klasszikus látszik.
+// Médiafájl URL-je a tartalom-hashsel (`?v=<hash>`, build-data.mjs): hosszan gyorsítótárazható,
+// egy lecserélt fájl mégis frissül. Hash nélkül (pl. most feltöltött fájl) a sima útvonal.
+function assetUrl(p){
+  const v = p && data && data.asset_versions && data.asset_versions[p];
+  return v ? p + '?v=' + v : p;
+}
+function imageSet(){ return (data && data.constants && data.constants.image_set === '3d') ? '3d' : 'classic'; }
+function exImage(ex, right){
+  if (imageSet() === '3d' && ex.image_3d) return ex.image_3d;
+  return right ? (ex.image_right || ex.image) : ex.image;
+}
+
+// Szabad kép-útvonalat választ egy alapnév köré (ütközésnél rövid utótag). A már a
+// repóban lévő (akár hivatkozatlan, régi) fájlokat sosem írja felül.
+function freeImagePath(base, ext = 'webp', suffix = ''){
+  const slug = (slugify(base) || 'kep') + suffix;
+  const taken = new Set([...imagePathsInUse(), ...((data && data.images_on_disk) || [])]);
   let cand = `images/${slug}.${ext}`;
-  while (used.has(cand) || pendingImages.has(cand)){
+  while (taken.has(cand) || pendingImages.has(cand)){
     cand = `images/${slug}-${Math.random().toString(36).slice(2, 6)}.${ext}`;
   }
   return cand;
@@ -499,18 +525,18 @@ const MAX_ANIMATED_BYTES = 3 * 1024 * 1024;   // a mentés egyszerre ~4 MB képe
 
 // A kiválasztott fájlt átméretezi (animáltat érintetlenül hagyja), felstage-eli,
 // és visszaadja az útvonalát.
-async function stageImage(file, base){
+async function stageImage(file, base, suffix = ''){
   const animExt = await animatedImageExt(file);
   if (animExt){
     if (file.size > MAX_ANIMATED_BYTES){
       throw new Error(`az animált kép ${(file.size / 1048576).toFixed(1)} MB, a limit 3 MB – kicsinyítsd vagy rövidítsd az animációt`);
     }
-    const path = freeImagePath(base, animExt);
+    const path = freeImagePath(base, animExt, suffix);
     pendingImages.set(path, file);
     return path;
   }
   const blob = await resizeImageToBlob(file, 800, 0.85);
-  const path = freeImagePath(base);
+  const path = freeImagePath(base, 'webp', suffix);
   pendingImages.set(path, blob);
   return path;
 }
@@ -583,6 +609,7 @@ async function loadData(){
     renderRight();
     renderLeft();
     renderLibraryPanel();
+    renderImageSet();
     renderCtxBar();
     applyViewFromHash();
   } catch(err){
@@ -819,7 +846,7 @@ function renderRight(){
       const ex = data.exercises[item.exerciseId];
       if (!ex){ warnings.push(`Hiányzó gyakorlat-hivatkozás: ${item.exerciseId}`); return; }
       (ex.equipment||[]).forEach(e => equipmentSet.add(e));
-      if (!ex.image && !ex.legacy_pose_a) warnings.push(`Nincs kép/ábra: ${ex.name}`);
+      if (!ex.image && !ex.image_3d && !ex.legacy_pose_a) warnings.push(`Nincs kép/ábra: ${ex.name}`);
       if (!ex.description) warnings.push(`Hiányzó leírás: ${ex.name}`);
       if (k === 'main' && Array.isArray(item.variants)){
         item.variants.forEach(vid => {
@@ -1087,7 +1114,7 @@ function attachTooltip(row, ex){
 function showTooltip(ex, e){
   const t = ensureTooltip();
   let html = '';
-  if (ex.image) html += `<img src="${escapeHtml(ex.image)}" alt="" onerror="this.remove()">`;
+  if (exImage(ex)) html += `<img src="${escapeHtml(assetUrl(exImage(ex)))}" alt="" onerror="this.remove()">`;
   html += `<div class="tt-name">${escapeHtml(ex.name)}</div>`;
   const meta = [];
   if (ex.muscle_groups && ex.muscle_groups.length){
@@ -1212,6 +1239,53 @@ function openExerciseEditor(exerciseId, addToCurrentBlockAfterSave){
   $('#exModal').classList.add('open');
 }
 
+// Egy kép-mező (klasszikus `image` vagy `image_3d`) a gyakorlat-szerkesztőben:
+// előnézet, törlés, feltöltés és kézi útvonal. A régi fájlok sosem törlődnek, csak az útvonal.
+function imageField(f, d, field, label, suffix){
+  f.appendChild(el('label','', label));
+  const cur = d[field];
+  const staged = cur ? pendingImages.get(cur) : null;
+  const previewWrap = el('div'); previewWrap.style.cssText = 'display:flex; align-items:center; gap:10px; margin-bottom:8px;';
+  const previewImg = document.createElement('img');
+  previewImg.src = cur ? (staged ? URL.createObjectURL(staged) : assetUrl(cur)) : assetUrl(DEFAULT_IMG);
+  previewImg.style.cssText = 'width:64px; height:64px; object-fit:cover; border-radius:8px; border:1px solid var(--line); background:var(--surface);' + (cur ? '' : ' opacity:.6;');
+  if (cur) previewImg.onerror = () => { previewImg.style.display = 'none'; };
+  previewWrap.appendChild(previewImg);
+  const info = el('span','', cur
+    ? (staged ? (cur + ' · feltöltve, mentéskor commitolódik (~' + Math.round(staged.size / 1024) + ' KB)') : cur)
+    : (field === 'image_3d' ? 'Nincs 3D kép – a 3D készletben a klasszikus kép látszik.' : 'Nincs saját kép – az időzítőben egyelőre a helykitöltő jelenik meg.'));
+  info.style.cssText = 'font-size:11.5px; color:var(--text-dim); flex:1; word-break:break-all;';
+  previewWrap.appendChild(info);
+  if (cur){
+    const clearBtn = document.createElement('button'); clearBtn.type = 'button'; clearBtn.className = 'btn small';
+    clearBtn.textContent = 'Törlés';
+    clearBtn.onclick = () => { pendingImages.delete(cur); d[field] = field === 'image_3d' ? undefined : ''; renderExerciseForm(); };
+    previewWrap.appendChild(clearBtn);
+  }
+  f.appendChild(previewWrap);
+  const uploadI = document.createElement('input');
+  uploadI.type = 'file'; uploadI.accept = 'image/*';
+  uploadI.onchange = async () => {
+    const file = uploadI.files[0];
+    if (!file) return;
+    try{
+      const prev = d[field];
+      d[field] = await stageImage(file, d.name || 'gyakorlat', suffix);
+      if (prev && pendingImages.has(prev)) pendingImages.delete(prev);
+      setDirty(true);
+      renderExerciseForm();
+    } catch(err){
+      toast('Kép feldolgozása sikertelen: ' + err.message, true);
+    }
+  };
+  f.appendChild(uploadI);
+  const manualI = document.createElement('input'); manualI.type='text'; manualI.value = cur && !pendingImages.has(cur) ? cur : '';
+  manualI.placeholder = 'vagy add meg kézzel: images/fajlnev.webp';
+  manualI.style.marginTop = '6px';
+  manualI.oninput = () => { d[field] = manualI.value || (field === 'image_3d' ? undefined : ''); };
+  f.appendChild(manualI);
+}
+
 function renderExerciseForm(){
   const d = exEditContext.draft;
   const f = $('#exForm');
@@ -1285,57 +1359,8 @@ function renderExerciseForm(){
   durI.oninput = () => d.duration_sec = durI.value === '' ? null : parseInt(durI.value);
   mk('Időtartam (mp) – csak bemelegítés/levezetés blokkban kötelező', durI);
 
-  f.appendChild(el('label','','Kép'));
-  if (d.image){
-    const staged = pendingImages.get(d.image);
-    const previewWrap = el('div'); previewWrap.style.cssText = 'display:flex; align-items:center; gap:10px; margin-bottom:8px;';
-    const previewImg = document.createElement('img');
-    previewImg.src = staged ? URL.createObjectURL(staged) : d.image;
-    previewImg.style.cssText = 'width:64px; height:64px; object-fit:cover; border-radius:8px; border:1px solid var(--line); background:var(--surface);';
-    previewImg.onerror = () => { previewImg.style.display = 'none'; };
-    previewWrap.appendChild(previewImg);
-    const info = el('span','', staged
-      ? (d.image + ' · feltöltve, mentéskor commitolódik (~' + Math.round(staged.size / 1024) + ' KB)')
-      : d.image);
-    info.style.cssText = 'font-size:11.5px; color:var(--text-dim); flex:1; word-break:break-all;';
-    previewWrap.appendChild(info);
-    const clearBtn = document.createElement('button'); clearBtn.type = 'button'; clearBtn.className = 'btn small';
-    clearBtn.textContent = 'Törlés';
-    clearBtn.onclick = () => { pendingImages.delete(d.image); d.image = ''; renderExerciseForm(); };
-    previewWrap.appendChild(clearBtn);
-    f.appendChild(previewWrap);
-  } else {
-    const previewWrap = el('div'); previewWrap.style.cssText = 'display:flex; align-items:center; gap:10px; margin-bottom:8px;';
-    const previewImg = document.createElement('img');
-    previewImg.src = DEFAULT_IMG;
-    previewImg.style.cssText = 'width:64px; height:64px; object-fit:cover; border-radius:8px; border:1px solid var(--line); background:var(--surface); opacity:.6;';
-    previewWrap.appendChild(previewImg);
-    const info = el('span','', 'Nincs saját kép – az időzítőben egyelőre ez a helykitöltő jelenik meg.');
-    info.style.cssText = 'font-size:11.5px; color:var(--text-dim); flex:1;';
-    previewWrap.appendChild(info);
-    f.appendChild(previewWrap);
-  }
-  const uploadI = document.createElement('input');
-  uploadI.type = 'file'; uploadI.accept = 'image/*';
-  uploadI.onchange = async () => {
-    const file = uploadI.files[0];
-    if (!file) return;
-    try{
-      const prev = d.image;
-      d.image = await stageImage(file, d.name || 'gyakorlat');
-      if (prev && pendingImages.has(prev)) pendingImages.delete(prev);
-      setDirty(true);
-      renderExerciseForm();
-    } catch(err){
-      toast('Kép feldolgozása sikertelen: ' + err.message, true);
-    }
-  };
-  f.appendChild(uploadI);
-  const manualI = document.createElement('input'); manualI.type='text'; manualI.value = d.image && !pendingImages.has(d.image) ? d.image : '';
-  manualI.placeholder = 'vagy add meg kézzel: images/fajlnev.webp';
-  manualI.style.marginTop = '6px';
-  manualI.oninput = () => { d.image = manualI.value; };
-  f.appendChild(manualI);
+  imageField(f, d, 'image', 'Klasszikus kép', '');
+  imageField(f, d, 'image_3d', '3D kép', '-3d');
 
   const refI = document.createElement('input'); refI.type='text'; refI.value = d.source_reference || '';
   refI.placeholder = 'pl. darebee.com forrás link';
@@ -1463,15 +1488,15 @@ function exerciseCard(id, ex){
   const addImg = (path) => {
     const img = document.createElement('img');
     img.alt = ''; img.loading = 'lazy';
-    const fallback = () => { img.onerror = null; img.src = DEFAULT_IMG; img.classList.add('noimg'); };
+    const fallback = () => { img.onerror = null; img.src = assetUrl(DEFAULT_IMG); img.classList.add('noimg'); };
     const staged = path ? stagedImageUrl(path) : null;
     if (staged) img.src = staged;
-    else if (path){ img.src = path; img.onerror = fallback; }
+    else if (path){ img.src = assetUrl(path); img.onerror = fallback; }
     else fallback();
     imgs.appendChild(img);
   };
-  addImg(ex.image);
-  if (ex.image_right) addImg(ex.image_right);
+  addImg(exImage(ex));
+  if (ex.image_right && !(imageSet() === '3d' && ex.image_3d)) addImg(ex.image_right);
   card.appendChild(imgs);
 
   card.appendChild(T('div', 'ec-name', ex.name));
@@ -1817,6 +1842,22 @@ async function ensureEditToken(){
   authErrorNext = '';
   return askEditToken(msg);
 }
+
+function renderImageSet(){
+  const cur = data ? imageSet() : null;
+  document.querySelectorAll('#imgSet button').forEach(b => b.classList.toggle('on', b.dataset.set === cur));
+}
+document.querySelectorAll('#imgSet button').forEach(b => b.onclick = () => {
+  if (!data) return;
+  if (imageSet() === b.dataset.set) return;
+  data.constants = data.constants || {};
+  data.constants.image_set = b.dataset.set;
+  setDirty(true);
+  renderImageSet(); renderLeft(); renderLibraryPanel(); renderExercisesView();
+  toast(b.dataset.set === '3d'
+    ? 'Képek: 3D (ahol nincs 3D kép, a klasszikus látszik). A Mentéssel kerül élesbe.'
+    : 'Képek: klasszikus. A Mentéssel kerül élesbe.');
+});
 
 $('#btnReload').onclick = () => {
   if (dirty && !confirm('Nem mentett módosításaid vannak. Elveted őket és újratöltöd a szervertől?')) return;

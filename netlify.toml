@@ -2,3 +2,17 @@
   command = "node scripts/build-data.mjs"
   functions = "netlify/functions"
   publish = "."
+
+# A képek és hangfájlok URL-jében a tartalom-hash van (`?v=<hash>`, lásd
+# scripts/build-data.mjs és `assetUrl()`), ezért hosszú ideig, újraellenőrzés
+# nélkül gyorsítótárazhatók: egy lecserélt fájl új hash-t, tehát új URL-t kap.
+# A data/trainings.json és a HTML marad a Netlify alapértelmezésén (revalidate).
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/audio/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
