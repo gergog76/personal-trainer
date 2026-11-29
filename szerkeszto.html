@@ -468,6 +468,12 @@ function imagePathsInUse(){
 
 // Képkészlet: "classic" (image) vagy "3d" (image_3d, ahol van). Ugyanaz a szabály,
 // mint az időzítőben (index.html, exerciseImage): hiányzó 3D képnél a klasszikus látszik.
+// Médiafájl URL-je a tartalom-hashsel (`?v=<hash>`, build-data.mjs): hosszan gyorsítótárazható,
+// egy lecserélt fájl mégis frissül. Hash nélkül (pl. most feltöltött fájl) a sima útvonal.
+function assetUrl(p){
+  const v = p && data && data.asset_versions && data.asset_versions[p];
+  return v ? p + '?v=' + v : p;
+}
 function imageSet(){ return (data && data.constants && data.constants.image_set === '3d') ? '3d' : 'classic'; }
 function exImage(ex, right){
   if (imageSet() === '3d' && ex.image_3d) return ex.image_3d;
@@ -1108,7 +1114,7 @@ function attachTooltip(row, ex){
 function showTooltip(ex, e){
   const t = ensureTooltip();
   let html = '';
-  if (exImage(ex)) html += `<img src="${escapeHtml(exImage(ex))}" alt="" onerror="this.remove()">`;
+  if (exImage(ex)) html += `<img src="${escapeHtml(assetUrl(exImage(ex)))}" alt="" onerror="this.remove()">`;
   html += `<div class="tt-name">${escapeHtml(ex.name)}</div>`;
   const meta = [];
   if (ex.muscle_groups && ex.muscle_groups.length){
@@ -1241,7 +1247,7 @@ function imageField(f, d, field, label, suffix){
   const staged = cur ? pendingImages.get(cur) : null;
   const previewWrap = el('div'); previewWrap.style.cssText = 'display:flex; align-items:center; gap:10px; margin-bottom:8px;';
   const previewImg = document.createElement('img');
-  previewImg.src = cur ? (staged ? URL.createObjectURL(staged) : cur) : DEFAULT_IMG;
+  previewImg.src = cur ? (staged ? URL.createObjectURL(staged) : assetUrl(cur)) : assetUrl(DEFAULT_IMG);
   previewImg.style.cssText = 'width:64px; height:64px; object-fit:cover; border-radius:8px; border:1px solid var(--line); background:var(--surface);' + (cur ? '' : ' opacity:.6;');
   if (cur) previewImg.onerror = () => { previewImg.style.display = 'none'; };
   previewWrap.appendChild(previewImg);
@@ -1482,10 +1488,10 @@ function exerciseCard(id, ex){
   const addImg = (path) => {
     const img = document.createElement('img');
     img.alt = ''; img.loading = 'lazy';
-    const fallback = () => { img.onerror = null; img.src = DEFAULT_IMG; img.classList.add('noimg'); };
+    const fallback = () => { img.onerror = null; img.src = assetUrl(DEFAULT_IMG); img.classList.add('noimg'); };
     const staged = path ? stagedImageUrl(path) : null;
     if (staged) img.src = staged;
-    else if (path){ img.src = path; img.onerror = fallback; }
+    else if (path){ img.src = assetUrl(path); img.onerror = fallback; }
     else fallback();
     imgs.appendChild(img);
   };

@@ -15,6 +15,7 @@
 // A generált fájl NINCS verziókövetve (lásd .gitignore).
 
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -46,6 +47,20 @@ function readDataFiles() {
   };
   walk(DATA_DIR);
   return map;
+}
+
+function assetVersions() {
+  const out = {};
+  for (const dir of ['images', AUDIO_DIR]) {
+    const abs = path.join(REPO_ROOT, dir);
+    if (!fs.existsSync(abs)) continue;
+    for (const f of fs.readdirSync(abs).sort()) {
+      const file = path.join(abs, f);
+      if (!fs.statSync(file).isFile()) continue;
+      out[`${dir}/${f}`] = createHash('sha1').update(fs.readFileSync(file)).digest('hex').slice(0, 8);
+    }
+  }
+  return out;
 }
 
 function listImages() {
@@ -88,6 +103,9 @@ function main() {
   // A szerkesztő ebből tudja, mely képfájlok vannak már a repóban (hogy új feltöltés
   // ne írjon felül egy hivatkozatlan, de meglévő képet).
   data.images_on_disk = [...listImages()].sort();
+  // Tartalom-hash a kép- és hangfájlokhoz: az app `útvonal?v=<hash>` URL-en kéri őket, így
+  // hosszú ideig gyorsítótárazhatók (netlify.toml), és egy lecserélt fájl mégis azonnal frissül.
+  data.asset_versions = assetVersions();
   const have = new Set(data.audio);
   const missingAudio = new Set();
   for (const ex of Object.values(data.exercises)) {

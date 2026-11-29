@@ -200,6 +200,13 @@ is missing, the app falls back to live speech.
   (`images_on_disk` list in the generated `trainings.json`). Bulk import: put the renders (any file names) into
   `images-incoming/`, run `node scripts/match-3d-images.mjs` (suggest / `--write mapping.json` / `--apply mapping.json`);
   see `docs/blender-gyakorlat-utmutato.md`. Animated 3D images are 1–5 MB each (`images-incoming/` ≈ 100 MB).
+- **Caching of images/audio**: `netlify.toml` gives `/images/*` and `/audio/*` a one-year `immutable` Cache-Control.
+  To keep replaced files fresh, `scripts/build-data.mjs` hashes every file in `images/` and `audio/`
+  (`asset_versions: { "images/x.webp": "<8 hex>" }` in the generated `trainings.json`) and the apps request
+  `path?v=<hash>` (`assetUrl()` in `index.html` / `szerkeszto.html`; the stored data keeps plain paths). A file with
+  no hash (just uploaded, not built yet) is requested without `?v`. `trainings.json` and the HTML stay revalidated.
+  The timer also prefetches the next (up to two different) exercise images (`prefetchUpcomingImages`), not the whole
+  workout. No service worker / offline mode.
 - Image upload: resized client-side to a webp Blob (jpeg fallback), staged in `pendingImages`,
   committed as a real file in `images/` on save. No `data:` URLs — the record only ever holds
   a path.
