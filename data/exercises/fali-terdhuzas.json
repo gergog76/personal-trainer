@@ -1,0 +1,15 @@
+{
+  "name": "Fali térdhúzás",
+  "category": "main",
+  "equipment": [],
+  "description": "Feküdj hanyatt, a lábaid a falon. Hajlítsd be az egyik térded, és húzd lefelé a mellkasod felé úgy, hogy a talpad csúszik a falon, majd told vissza fel. A másik láb a falon marad. Váltsd a lábat, a derekad maradjon a talajon.",
+  "subtitle": "hanyatt fekve, lábak a falon",
+  "quick_rest_default": false,
+  "mirror": false,
+  "sided": false,
+  "muscle_groups": [
+    "csipo",
+    "also-hat"
+  ],
+  "image_3d": "images/fali-terdhuzas-3d.webp"
+}

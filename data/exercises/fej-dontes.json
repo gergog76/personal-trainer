@@ -14,5 +14,6 @@
   "description_switch": "Döntsd a fejed lassan jobbra (a füled a jobb válladhoz közelít), majd lassan vissza középre. Ne hajtsd előre a nyakad.",
   "muscle_groups": [
     "nyak"
-  ]
+  ],
+  "image_3d": "images/fej-dontes-3d.webp"
 }

@@ -4,6 +4,7 @@
   "equipment": [],
   "description": "Körözz mindkét válladdal előre irányba, nagy, lassú mozdulatokkal.",
   "image": "images/vallkorzeselore.webp",
+  "image_3d": "images/vallkorzes-elore-3d.webp",
   "duration_sec": 30,
   "quick_rest_default": false,
   "mirror": false,

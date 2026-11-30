@@ -5,6 +5,7 @@
   "description": "Tenyered az arcod bal oldalán. Próbáld elfordítani a fejed balra a kezed ellen, ami megakadályozza a mozgást. Tarts 5 másodpercet, engedd el, ismételd.",
   "subtitle": "izometrikus",
   "image": "images/forgatonyomas.webp",
+  "image_3d": "images/forgato-nyomas-3d.webp",
   "quick_rest_default": false,
   "mirror": true,
   "legacy_pose_a": "<circle cx=\"40\" cy=\"14\" r=\"6\"/><path d=\"M40 20 L40 60\"/><path d=\"M40 24 L30 20 L34 12\"/>",

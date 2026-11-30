@@ -1,0 +1,15 @@
+{
+  "name": "Fali medencebillentés szemben",
+  "category": "main",
+  "equipment": [],
+  "description": "Állj szemben a fallal, tenyered a falon, karod kinyújtva, a lábaid kissé hátrébb. Billentsd a medencédet előre-felfelé: húzd be a hasad, a farizmod finoman szoruljon, majd engedd vissza semleges helyzetbe. Kis, kontrollált mozgás legyen, ne erőltesd.",
+  "subtitle": "szemben a fallal",
+  "quick_rest_default": false,
+  "mirror": false,
+  "sided": false,
+  "muscle_groups": [
+    "has",
+    "also-hat"
+  ],
+  "image_3d": "images/fali-medencebillentes-szemben-3d.webp"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Ülő ringatás asztalpózba",
+  "category": "main",
+  "equipment": [],
+  "description": "Ülj a talajon nyújtott lábbal, a kezeid a hátad mögött, ujjaid előre néznek. Told fel a csípődet asztalpozícióba, amíg a törzsed és a combod egy vonalba kerül, majd ereszd vissza ülésbe. Lassan, kontrolláltan mozogj, a nyakadat tartsd lazán.",
+  "subtitle": "ülés ↔ fordított asztal",
+  "quick_rest_default": false,
+  "mirror": false,
+  "sided": false,
+  "muscle_groups": [
+    "farizom",
+    "felso-hat",
+    "vall"
+  ],
+  "image_3d": "images/ulo-ringatas-asztalpozba-3d.webp"
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Fali átbújtatás",
+  "category": "main",
+  "equipment": [],
+  "description": "Feküdj hanyatt a fal mellett, a lábaid támaszkodjanak a falon. Hajlítsd be az egyik térded, és bújtasd át a lábadat a másik láb előtt (a bokád a másik combra kerül), tarts egy kis szünetet, majd told vissza a falra, és váltsd a lábat. A derekad és a vállaid maradjanak a talajon, lassan, kontrolláltan mozogj.",
+  "subtitle": "hanyatt fekve, lábak a falon",
+  "quick_rest_default": false,
+  "mirror": false,
+  "sided": false,
+  "muscle_groups": [
+    "csipo",
+    "farizom"
+  ],
+  "image_3d": "images/fali-atbujtatas-3d.webp"
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Fali térdnyitás",
+  "category": "main",
+  "equipment": [],
+  "description": "Feküdj hanyatt, a lábaid a falon, a térdeid behajlítva, a talpaid összeérnek. Nyisd ki a térdeidet oldalra, mint egy pillangó, érezd a nyúlást a combod belső oldalán, majd zárd vissza őket. Lassan, kontrolláltan mozogj.",
+  "subtitle": "hanyatt fekve, lábak a falon",
+  "quick_rest_default": false,
+  "mirror": false,
+  "sided": false,
+  "muscle_groups": [
+    "csipo"
+  ],
+  "image_3d": "images/fali-terdnyitas-3d.webp"
+}
