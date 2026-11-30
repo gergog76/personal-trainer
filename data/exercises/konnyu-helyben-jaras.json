@@ -4,6 +4,7 @@
   "equipment": [],
   "description": "Járj helyben laza, könnyed tempóban, karlengetéssel, hogy felmelegítsd a testet.",
   "image": "images/konnyuhelybenjaras.webp",
+  "image_3d": "images/konnyu-helyben-jaras-3d.webp",
   "duration_sec": 30,
   "quick_rest_default": false,
   "mirror": false,

@@ -6,6 +6,7 @@
   "description_switch": "",
   "subtitle": "",
   "image": "images/lab-felhuzas.webp",
+  "image_3d": "images/lab-felhuzas-3d.webp",
   "duration_sec": 40,
   "quick_rest_default": false,
   "mirror": false,

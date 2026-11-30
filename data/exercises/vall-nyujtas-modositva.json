@@ -4,6 +4,7 @@
   "equipment": [],
   "description": "Fejed enyhén oldalra fordítva (nem lehajtva), finom nyújtást érzel a nyakad bal oldalán. Ne erőltesd, csak amíg kényelmes.",
   "image": "images/vallnyujtasmodositva.webp",
+  "image_3d": "images/vall-nyujtas-modositva-3d.webp",
   "duration_sec": 45,
   "quick_rest_default": false,
   "mirror": false,

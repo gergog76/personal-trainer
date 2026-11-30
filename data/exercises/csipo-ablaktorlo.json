@@ -6,6 +6,7 @@
   "description_switch": "Válts oldalt",
   "subtitle": "",
   "image": "images/csipo-ablaktorlo.webp",
+  "image_3d": "images/csipo-ablaktorlo-3d.webp",
   "duration_sec": 20,
   "quick_rest_default": false,
   "mirror": true,
