@@ -1,6 +1,7 @@
 # Útmutató: új gyakorlat-animáció készítése Blenderben
 
 Az első gyakorlat (macskateve, 2026-11-13–14) tapasztalatai alapján.
+Egyoldalas gyorslista: [blender-fo-szabalyok.md](blender-fo-szabalyok.md).
 Minden új gyakorlatnál ezt a listát kell végigjárni, a „Kért javítások” részt pedig
 **pontról pontra, kifejezetten** ellenőrizni, mielőtt bármit megmutatunk vagy feltöltünk.
 
