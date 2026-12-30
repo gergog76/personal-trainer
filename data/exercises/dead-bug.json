@@ -6,6 +6,7 @@
   "subtitle": "váltott oldal",
   "image": "images/deadbug.webp",
   "image_3d": "images/dead-bug-3d.webp",
+  "image_bence": "images/dead-bug-bence.webp",
   "quick_rest_default": false,
   "mirror": false,
   "legacy_pose_a": "<path d=\"M18 50 L55 50\"/><circle cx=\"14\" cy=\"50\" r=\"6\"/><path d=\"M55 50 L55 30 L70 30\"/><path d=\"M35 50 L35 25\"/>",

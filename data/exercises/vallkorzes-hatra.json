@@ -5,6 +5,7 @@
   "description": "Körözz mindkét válladdal hátra irányba, nagy, lassú mozdulatokkal.",
   "image": "images/vallkorzeselore.webp",
   "image_3d": "images/vallkorzes-hatra-3d.webp",
+  "image_bence": "images/vallkorzes-hatra-bence.webp",
   "duration_sec": 30,
   "quick_rest_default": true,
   "mirror": false,

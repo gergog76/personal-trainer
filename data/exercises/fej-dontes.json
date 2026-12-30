@@ -15,5 +15,6 @@
   "muscle_groups": [
     "nyak"
   ],
-  "image_3d": "images/fej-dontes-3d.webp"
+  "image_3d": "images/fej-dontes-3d.webp",
+  "image_bence": "images/fej-dontes-bence.webp"
 }

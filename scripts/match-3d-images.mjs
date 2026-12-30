@@ -3,9 +3,9 @@
 //
 // A renderelt (3D) gyakorlatképeket párosítja a gyakorlatokhoz, és a kész
 // párosítás szerint beépíti őket: a fájlok az `images/` mappába kerülnek
-// `<gyakorlat-id>-3d.webp` néven, és a gyakorlat `image_3d` mezője beíródik.
-// A régi `image` mező és a régi képfájlok érintetlenek maradnak (a készlet-kapcsoló
-// - `constants.image_set` - választ a kettő közül).
+// `<gyakorlat-id><utótag>.webp` néven, és a gyakorlat készlet-mezője beíródik
+// (`--set 3d`: Luca, `image_3d`, `-3d`; `--set bence`: Bence, `image_bence`, `-bence`).
+// A többi képmező és képfájl érintetlen marad.
 //
 // A forrásmappa (alapból `images-incoming/`) fájljai tetszőleges nevűek lehetnek:
 // a név ékezet- és kötőjel-érzéketlenül a gyakorlat id-jével, nevével vagy a régi
@@ -16,13 +16,14 @@
 //   node scripts/match-3d-images.mjs --write mapping.json   # a javaslat mentése átnézhető JSON-ba
 //   node scripts/match-3d-images.mjs --apply mapping.json   # a (átnézett) párosítás alkalmazása
 //   --dir <mappa>   a forrásmappa (alap: images-incoming)
+//   --set <készlet> a célkészlet: 3d (alap) vagy bence
 //
 // mapping.json: { "fajl.webp": ["gyakorlat-id", ...], ... }   (üres lista = kihagyva)
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { EXERCISES_DIR, serialize } from '../lib/data-schema.mjs';
+import { EXERCISES_DIR, IMAGE_SET_DEFS, serialize } from '../lib/data-schema.mjs';
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const IMAGE_EXT = /\.(webp|gif|png|jpe?g)$/i;
@@ -33,6 +34,10 @@ const option = (name) => {
   return i >= 0 ? args[i + 1] : undefined;
 };
 const SRC_DIR = path.resolve(REPO_ROOT, option('--dir') || 'images-incoming');
+
+// A célkészlet: '3d' (Luca, alapértelmezés) vagy 'bence'. Ez adja a mezőt és a fájlnév-utótagot.
+const SET_ID = option('--set') || '3d';
+const SET = IMAGE_SET_DEFS.find((d) => d.id === SET_ID && d.id !== 'classic');
 
 // Ékezet-, kis/nagybetű- és elválasztó-érzéketlen kulcs.
 export const norm = (s) =>
@@ -136,7 +141,7 @@ function report() {
   console.log(`\nÖsszméret: ${(bytes / 1048576).toFixed(1)} MB; egyértelmű: ${Object.values(result).filter((r) => r.kind === 'exact').length}, ` +
     `megosztott: ${Object.values(result).filter((r) => r.kind === 'shared').length}, ellenőrizendő: ${Object.values(result).filter((r) => r.kind === 'fuzzy').length}, ` +
     `nincs találat: ${Object.values(result).filter((r) => r.kind === 'none').length}`);
-  console.log(`Még nincs (egyértelműen párosított) 3D képe ${without.length} gyakorlatnak.`);
+  console.log(`Ebben a mappában nincs (egyértelműen párosított) képe ${without.length} gyakorlatnak.`);
   return { exercises, result, without };
 }
 
@@ -153,7 +158,7 @@ function apply(mappingPath) {
     for (const id of ids) if (!exercises[id]) problems.push(`${file}: ismeretlen gyakorlat "${id}"`);
     const ext = path.extname(file).toLowerCase();
     const base = ids.length === 1 ? ids[0] : norm(path.basename(file, path.extname(file)));
-    plan.push({ file, src, ids, dest: `images/${base}-3d${ext}` });
+    plan.push({ file, src, ids, dest: `images/${base}${SET.suffix}${ext}` });
   }
   const seen = new Map();
   for (const p of plan) {
@@ -174,14 +179,15 @@ function apply(mappingPath) {
     for (const id of p.ids) {
       const f = path.join(REPO_ROOT, EXERCISES_DIR, `${id}.json`);
       const ex = JSON.parse(fs.readFileSync(f, 'utf8'));
-      // Az image_3d közvetlenül az image mező után kerül (olvashatóbb diff); a régi image érintetlen.
+      // Az új mező a többi képmező után kerül (olvashatóbb diff); a többi kép érintetlen.
+      const after = 'image_3d' in ex && SET.field !== 'image_3d' ? 'image_3d' : 'image';
       const out = {};
       for (const [k, v] of Object.entries(ex)) {
-        if (k === 'image_3d') continue;
+        if (k === SET.field) continue;
         out[k] = v;
-        if (k === 'image') out.image_3d = p.dest;
+        if (k === after) out[SET.field] = p.dest;
       }
-      if (!('image_3d' in out)) out.image_3d = p.dest;
+      if (!(SET.field in out)) out[SET.field] = p.dest;
       fs.writeFileSync(f, serialize(out));
     }
     console.log(`✓ ${p.file} → ${p.dest}  (${p.ids.join(', ')})`);
@@ -190,6 +196,10 @@ function apply(mappingPath) {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  if (!SET) {
+    console.error(`✗ Ismeretlen készlet: "${SET_ID}" (lehetséges: ${IMAGE_SET_DEFS.filter((d) => d.id !== 'classic').map((d) => d.id).join(', ')})`);
+    process.exit(1);
+  }
   if (option('--apply')) apply(option('--apply'));
   else {
     const { result } = report();

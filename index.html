@@ -132,6 +132,11 @@
   .rounds-btn svg{ width:15px; height:15px; }
   .rounds-btn:disabled{ opacity:0.35; cursor:default; }
   .rounds-value{ font-size:15px; font-weight:700; min-width:14px; text-align:center; }
+  .model-box{ display:flex; flex-direction:column; gap:8px; padding:12px; border-top:1px solid var(--line); }
+  .model-seg{ display:flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:var(--surface-2); }
+  .model-seg button{ flex:1; min-width:0; background:none; border:none; border-left:1px solid var(--line); color:var(--text-dim); font:inherit; font-size:12.5px; padding:8px 4px; cursor:pointer; }
+  .model-seg button:first-child{ border-left:none; }
+  .model-seg button.on{ background:var(--work); color:#12201B; font-weight:700; }
   .drawer-note{ margin-top:auto; font-size:11.5px; color:var(--text-dim); line-height:1.5; }
   a.drawer-note:hover{ color:var(--text); }
   header h1{
@@ -247,7 +252,18 @@
     border-radius:14px;
     display:flex; align-items:center; justify-content:center;
     flex:none;
+    position:relative;
   }
+  .fig-box.zoomable{ cursor:zoom-in; }
+  .zoom-badge{ display:none; position:absolute; right:4px; bottom:4px; width:24px; height:24px; border-radius:7px; background:rgba(0,0,0,.55); color:#fff; align-items:center; justify-content:center; pointer-events:none; }
+  .zoom-badge svg{ width:14px; height:14px; }
+  .fig-box.zoomable .zoom-badge{ display:flex; }
+  /* Nagyított mozgókép: teljes képernyős réteg */
+  .zoom{ position:fixed; inset:0; z-index:900; background:rgba(0,0,0,.94); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; cursor:zoom-out; padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+  .zoom[hidden]{ display:none; }
+  .zoom img{ width:min(100vw, 82vh); height:auto; max-height:82vh; object-fit:contain; }
+  .zoom-name{ color:#fff; font-size:16px; font-weight:700; text-align:center; padding:0 16px; }
+  .zoom-close{ position:absolute; top:calc(env(safe-area-inset-top) + 12px); right:12px; width:40px; height:40px; border-radius:10px; border:1px solid rgba(255,255,255,.3); background:rgba(255,255,255,.12); color:#fff; font-size:18px; cursor:pointer; }
   .fig{ stroke:var(--work); stroke-width:4; fill:none; stroke-linecap:round; stroke-linejoin:round; }
   .pose-b{ opacity:0; }
   @keyframes fadeA { 0%,40%{opacity:1} 50%,90%{opacity:0} 100%{opacity:1} }
@@ -414,6 +430,7 @@
         <div class="fig-box" id="figBox">
           <svg viewBox="0 0 80 80" width="88" height="88" id="cardFig"></svg>
           <img id="cardImg" alt="" style="width:100%;height:100%;object-fit:contain;border-radius:14px;display:none;">
+          <span class="zoom-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
         </div>
         <div class="desc" id="cardDesc"></div>
       </div>
@@ -469,10 +486,24 @@
       </button>
     </div>
   </div>
+  <div class="model-box">
+    <span class="rounds-label">Modell</span>
+    <div class="model-seg" id="modelSeg" role="group" aria-label="Modell">
+      <button type="button" data-set="3d">Luca</button>
+      <button type="button" data-set="bence">Bence</button>
+      <button type="button" data-set="classic">Klasszikus</button>
+    </div>
+  </div>
   <a class="drawer-note" href="/szerkeszto" target="_blank" rel="noopener" style="display:flex; align-items:center; gap:6px; text-decoration:none;">
     <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
     Edzések szerkesztése
   </a>
+</div>
+
+<div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="Nagyított mozgókép" hidden>
+  <button type="button" class="zoom-close" id="zoomClose" aria-label="Bezárás">✕</button>
+  <img id="zoomImg" alt="">
+  <div class="zoom-name" id="zoomName"></div>
 </div>
 
 <div class="modal-backdrop" id="summaryBackdrop">
@@ -527,7 +558,15 @@ window.addEventListener('unhandledrejection', function(e){
   let mainForRound = null;
   let ROUNDS_MIN = 1, ROUNDS_MAX = 5;
   let ROUNDS = 2;
-  // Melyik gyakorlatkép-készlet látszik: 'classic' (image) vagy '3d' (image_3d, ahol van).
+  // Gyakorlatkép-készletek (modellek): melyik mezőkben keressük a képet, sorrendben.
+  // Másolat: lib/data-schema.mjs IMAGE_SET_DEFS. '3d' = Luca.
+  const IMAGE_FALLBACK = {
+    '3d': ['image_3d', 'image'],
+    bence: ['image_bence', 'image_3d', 'image'],
+    classic: ['image']
+  };
+  // A készülékenként megjegyzett választás kulcsa; választás nélkül a constants.image_set érvényes.
+  const MODEL_KEY = 'edzes-modell';
   let IMAGE_SET = 'classic';
   // útvonal -> tartalom-hash (build-data.mjs): a kép- és hangfájlok URL-je `?v=<hash>`-t kap.
   let ASSET_VERSIONS = {};
@@ -544,16 +583,34 @@ window.addEventListener('unhandledrejection', function(e){
   // pedig a gyakorlatkönyvtár rekordja.
   // durOverride: a program-sor saját időtartama (mp) a gyakorlat alapideje helyett;
   // a sided gyakorlatnál mindkét oldalra érvényes.
-  // A gyakorlat képe a kiválasztott készlet szerint: 3D készletnél az image_3d
-  // (ha van), különben a klasszikus kép; a jobb oldalnál a klasszikus image_right.
   function assetUrl(p){
     const v = p && ASSET_VERSIONS[p];
     return v ? p + '?v=' + v : p;
   }
 
-  function exerciseImage(exercise, right){
-    if (IMAGE_SET === '3d' && exercise.image_3d) return exercise.image_3d;
-    return right ? (exercise.image_right || exercise.image) : exercise.image;
+  // A lépés minden készlet útvonalát hordozza, a kép csak megjelenítéskor dől el
+  // (stepImage), így edzés közben is lehet modellt váltani.
+  function exerciseImages(exercise, right){
+    return {
+      image: right ? (exercise.image_right || exercise.image) : exercise.image,
+      image_3d: exercise.image_3d,
+      image_bence: exercise.image_bence
+    };
+  }
+
+  // A lépés képe a kiválasztott készlet szerint (tartalék-sorrend: IMAGE_FALLBACK).
+  function stepImage(step){
+    const imgs = step && step.imgs;
+    if (!imgs) return undefined;
+    const field = IMAGE_FALLBACK[IMAGE_SET].find(f => imgs[f]);
+    return field ? imgs[field] : undefined;
+  }
+
+  function storedImageSet(){
+    try{
+      const v = localStorage.getItem(MODEL_KEY);
+      return Object.prototype.hasOwnProperty.call(IMAGE_FALLBACK, v) ? v : null;
+    } catch(e){ return null; }
   }
 
   function expandBlockItem(blockItem, exercise, durOverride = blockItem.durationOverride){
@@ -561,7 +618,7 @@ window.addEventListener('unhandledrejection', function(e){
     const base = {
       name: exercise.name,
       desc: exercise.description,
-      img: exerciseImage(exercise, false),
+      imgs: exerciseImages(exercise, false),
       sub: exercise.subtitle,
       poseA: exercise.legacy_pose_a,
       poseB: exercise.legacy_pose_b,
@@ -576,7 +633,7 @@ window.addEventListener('unhandledrejection', function(e){
       const right = Object.assign({}, base, {
         name: base.name + (exercise.side_labels ? ' – ' + exercise.side_labels.right : ''),
         desc: exercise.description_switch || base.desc,
-        img: exerciseImage(exercise, true),
+        imgs: exerciseImages(exercise, true),
         mirror: !!exercise.mirror,
       });
       // "swapSides": a program-sor felcseréli a sorrendet (előbb a jobb, utána a
@@ -698,7 +755,7 @@ window.addEventListener('unhandledrejection', function(e){
     const exercisesById = data.exercises || {};
     const c = data.constants || {};
     ASSET_VERSIONS = data.asset_versions || {};
-    IMAGE_SET = c.image_set === '3d' ? '3d' : 'classic';   // az expandBlock előtt: a képek itt dőlnek el
+    IMAGE_SET = storedImageSet() || (IMAGE_FALLBACK[c.image_set] ? c.image_set : 'classic');
 
     WORKOUTS = {};
     WORKOUT_ORDER = [];
@@ -1026,14 +1083,15 @@ window.addEventListener('unhandledrejection', function(e){
   let lastPrefetchKey = '';
   function prefetchUpcomingImages(){
     const current = getCardExercise(queue[qIndex]);
-    const seen = new Set([current && current.img]);
+    const seen = new Set([stepImage(current)]);
     let found = 0;
     for (let j = qIndex + 1; j < queue.length && found < 2; j++){
       const ex = getCardExercise(queue[j]);
-      if (!ex || !ex.img || seen.has(ex.img)) continue;
-      seen.add(ex.img);
+      const img = stepImage(ex);
+      if (!img || seen.has(img)) continue;
+      seen.add(img);
       found++;
-      const url = assetUrl(ex.img);
+      const url = assetUrl(img);
       if (prefetched.has(url)) continue;
       prefetched.add(url);
       const im = new Image();
@@ -1042,17 +1100,99 @@ window.addEventListener('unhandledrejection', function(e){
     }
   }
 
+  // A src-t csak változáskor írjuk át (a render() másodpercenként többször fut, az
+  // újbóli beállítás újraindíthatná az animációt).
+  function setSrc(imgEl, url){
+    if (imgEl.getAttribute('src') !== url) imgEl.setAttribute('src', url);
+  }
+
+  // --- Nagyított mozgókép ---
+  const zoomEl = document.getElementById('zoom');
+  const zoomImg = document.getElementById('zoomImg');
+  const zoomName = document.getElementById('zoomName');
+  let zoomUrl = '';        // a kártyán épp nagyítható kép URL-je ('' = nem nagyítható)
+  let zoomTitle = '';
+  let zoomPushed = false;  // tettünk-e history bejegyzést (a telefon "vissza" gombjához)
+
+  function setZoomable(url, title){
+    zoomUrl = url;
+    zoomTitle = title || '';
+    figBox.classList.toggle('zoomable', !!url);
+    if (url){
+      figBox.setAttribute('role', 'button');
+      figBox.setAttribute('tabindex', '0');
+      figBox.setAttribute('aria-label', 'Kép nagyítása: ' + zoomTitle);
+    } else {
+      figBox.removeAttribute('role');
+      figBox.removeAttribute('tabindex');
+      figBox.removeAttribute('aria-label');
+    }
+    if (!zoomEl.hidden){
+      if (!url){ closeZoom(); return; }
+      setSrc(zoomImg, url);   // szakaszváltáskor a nagy kép is vált
+      zoomName.textContent = zoomTitle;
+    }
+  }
+
+  function openZoom(){
+    if (!zoomUrl || !zoomEl.hidden) return;
+    setSrc(zoomImg, zoomUrl);
+    zoomName.textContent = zoomTitle;
+    zoomEl.hidden = false;
+    try{ history.pushState({ zoom: true }, ''); zoomPushed = true; } catch(e){ zoomPushed = false; }
+  }
+
+  function hideZoom(){
+    zoomEl.hidden = true;
+    zoomPushed = false;
+  }
+
+  function closeZoom(){
+    if (zoomEl.hidden) return;
+    const back = zoomPushed;
+    hideZoom();
+    if (back){ try{ history.back(); } catch(e){} }
+  }
+
+  figBox.addEventListener('click', openZoom);
+  figBox.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openZoom(); }
+  });
+  zoomEl.addEventListener('click', closeZoom);
+  window.addEventListener('keydown', e => { if (e.key === 'Escape') closeZoom(); });
+  window.addEventListener('popstate', () => { if (!zoomEl.hidden) hideZoom(); });
+
+  // --- Modellválasztó a menüben ---
+  const modelButtons = Array.from(document.querySelectorAll('#modelSeg button'));
+  function renderModelSeg(){
+    modelButtons.forEach(b => {
+      const on = b.dataset.set === IMAGE_SET;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  modelButtons.forEach(b => b.addEventListener('click', () => {
+    IMAGE_SET = b.dataset.set;
+    try{ localStorage.setItem(MODEL_KEY, IMAGE_SET); } catch(e){}
+    lastPrefetchKey = '';   // a következő képek az új készletből töltődjenek elő
+    renderModelSeg();
+    render();
+  }));
+  renderModelSeg();
+
   function renderExerciseCard(ex){
-    if (!ex){ exCard.style.display = 'none'; return; }
+    if (!ex){ exCard.style.display = 'none'; setZoomable('', ''); return; }
     exCard.style.display = '';
     cardTitle.textContent = ex.name;
     cardDesc.textContent = ex.desc;
-    if (ex.img){
+    const img = stepImage(ex);
+    setZoomable(img ? assetUrl(img) : '', ex.name);
+    if (img){
       figBox.style.display = '';
       cardFig.style.display = 'none';
       cardFig.innerHTML = '';
       cardImg.style.display = '';
-      cardImg.src = assetUrl(ex.img);
+      setSrc(cardImg, assetUrl(img));
     } else if (ex.poseA && ex.poseB){
       figBox.style.display = '';
       cardImg.style.display = 'none';
@@ -1070,7 +1210,7 @@ window.addEventListener('unhandledrejection', function(e){
       cardFig.style.display = 'none';
       cardFig.innerHTML = '';
       cardImg.style.display = '';
-      cardImg.src = assetUrl(DEFAULT_IMG);
+      setSrc(cardImg, assetUrl(DEFAULT_IMG));
     }
   }
 

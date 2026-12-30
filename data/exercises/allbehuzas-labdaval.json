@@ -6,6 +6,7 @@
   "subtitle": "háton fekve, labda a nyak alatt",
   "image": "images/allbehuzaslabdaval.webp",
   "image_3d": "images/allbehuzas-labdaval-3d.webp",
+  "image_bence": "images/allbehuzas-labdaval-bence.webp",
   "quick_rest_default": false,
   "mirror": false,
   "legacy_pose_a": "<circle cx=\"18\" cy=\"46\" r=\"6\"/><path d=\"M24 48 L58 48\"/><path d=\"M40 52 L36 66\"/><path d=\"M40 52 L48 66\"/><circle cx=\"16\" cy=\"54\" r=\"5\"/>",
