@@ -6,6 +6,7 @@
   "subtitle": "állva",
   "image": "images/gumiszalagosyemeles.webp",
   "image_3d": "images/gumiszalagos-y-emeles-3d.webp",
+  "image_bence": "images/gumiszalagos-y-emeles-bence.webp",
   "quick_rest_default": false,
   "mirror": false,
   "legacy_pose_a": "<circle cx=\"40\" cy=\"14\" r=\"6\"/><path d=\"M40 20 L40 55\"/><path d=\"M40 24 L24 40\"/><path d=\"M40 24 L56 40\"/><path d=\"M24 40 L18 66\"/><path d=\"M56 40 L62 66\"/>",

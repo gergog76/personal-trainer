@@ -6,6 +6,7 @@
   "subtitle": "izometrikus",
   "image": "images/hatranyomasnyak.webp",
   "image_3d": "images/hatra-nyomas-nyak-3d.webp",
+  "image_bence": "images/hatra-nyomas-nyak-bence.webp",
   "quick_rest_default": false,
   "mirror": false,
   "legacy_pose_a": "<circle cx=\"44\" cy=\"14\" r=\"6\"/><path d=\"M40 20 L40 60\"/><path d=\"M40 26 L52 14 L44 8\"/>",

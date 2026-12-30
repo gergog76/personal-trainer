@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Edzés-szerkesztő</title>
+<meta name="theme-color" content="#12201B">
+<meta name="apple-mobile-web-app-title" content="Szerkesztő">
+<!-- Az ikonok beágyazva: a védett (bejelentkezéshez kötött) Netlify oldalon az iOS a külön ikonfájlt nem tudja letölteni. Forrás: icons/ -->
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0iIzEyMjAxQiIvPgogIDwhLS0gaWTFkXrDrXTFkS1necWxcsWxIC0tPgogIDxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMTgwIiBmaWxsPSJub25lIiBzdHJva2U9IiMyRTRBM0MiIHN0cm9rZS13aWR0aD0iMzYiLz4KICA8Y2lyY2xlIGN4PSIyNTYiIGN5PSIyNTYiIHI9IjE4MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOEZCRjlGIiBzdHJva2Utd2lkdGg9IjM2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1kYXNoYXJyYXk9Ijg0OC4yIDExMzEuMCIgdHJhbnNmb3JtPSJyb3RhdGUoLTkwIDI1NiAyNTYpIi8+CiAgPCEtLSBiaXJkLWRvZyB0YXJ0w6FzIChkZXLDqWtiYXLDoXQgZ3lha29ybGF0KSAtLT4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIC0xMikiPgogICAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRjJGNUYxIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgICA8cGF0aCBzdHJva2Utd2lkdGg9IjQyIiBkPSJNMjA0IDI2MCBMMjkyIDI2MCIvPgogICAgICA8cGF0aCBzdHJva2Utd2lkdGg9IjMyIiBkPSJNMjA0IDI2MiBMMjA0IDMzOCBNMjA0IDI2MCBMMTI2IDIzNCBNMjkyIDI2MiBMMjk0IDMzOCBMMzM2IDMzOCBNMjkyIDI2MCBMMzg4IDIzOCIvPgogICAgPC9nPgogICAgPGNpcmNsZSBjeD0iMTg4IiBjeT0iMjA4IiByPSIyOSIgZmlsbD0iI0YyRjVGMSIvPgogIDwvZz4KPC9zdmc+Cg==" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
 <style>
   :root{
     --bg: #12201B;
@@ -32,6 +37,7 @@
     padding:14px 20px; border-bottom:1px solid var(--line); flex:none;
     gap:12px; flex-wrap:wrap;
   }
+  .header-actions{ display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px; }
   header h1{ font-size:17px; margin:0; font-weight:650; }
   header .status{ font-size:12.5px; color:var(--text-dim); }
   .btn{
@@ -184,6 +190,13 @@
   .ec-images{ display:flex; gap:8px; }
   .ec-images img{ flex:1; min-width:0; max-height:170px; object-fit:contain; background:var(--surface-2); border-radius:8px; }
   .ec-images img.noimg{ opacity:.4; }
+  .ec-images img:not(.noimg){ cursor:zoom-in; }
+  /* Nagyított mozgókép: teljes képernyős réteg */
+  .zoom{ position:fixed; inset:0; z-index:900; background:rgba(0,0,0,.94); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; cursor:zoom-out; }
+  .zoom[hidden]{ display:none; }
+  .zoom img{ width:min(100vw, 82vh); height:auto; max-height:82vh; object-fit:contain; }
+  .zoom-name{ color:#fff; font-size:16px; font-weight:700; text-align:center; padding:0 16px; }
+  .zoom-close{ position:absolute; top:12px; right:12px; width:40px; height:40px; border-radius:10px; border:1px solid rgba(255,255,255,.3); background:rgba(255,255,255,.12); color:#fff; font-size:18px; cursor:pointer; }
   .ec-name{ font-weight:700; font-size:15px; }
   .ec-sub{ color:var(--text-dim); font-size:12.5px; margin-top:-4px; }
   .ec-badges, .ec-chips{ display:flex; flex-wrap:wrap; gap:5px; }
@@ -251,11 +264,12 @@
 <header>
   <h1>Edzés-szerkesztő</h1>
   <div class="status" id="statusEl">Betöltés…</div>
-  <div style="display:flex; gap:8px;">
-    <div class="seg" id="imgSet" title="Melyik képkészlet látszik az időzítőben és a szerkesztőben (a Mentés commitolja)">
+  <div class="header-actions">
+    <div class="seg" id="imgSet" title="Alapértelmezett modell (a Mentés commitolja). Az időzítőben a menüből készülékenként felülírható.">
       <span class="seg-label">Képek</span>
+      <button type="button" data-set="3d">Luca</button>
+      <button type="button" data-set="bence">Bence</button>
       <button type="button" data-set="classic">Klasszikus</button>
-      <button type="button" data-set="3d">3D</button>
     </div>
     <button class="btn" id="btnExercises">Gyakorlatok</button>
     <button class="btn" id="btnReload">Frissítés</button>
@@ -381,6 +395,12 @@
   </div>
 </div>
 
+<div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="Nagyított mozgókép" hidden>
+  <button type="button" class="zoom-close" aria-label="Bezárás">✕</button>
+  <img id="zoomImg" alt="">
+  <div class="zoom-name" id="zoomName"></div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -462,22 +482,34 @@ function imagePathsInUse(){
     if (ex.image) s.add(ex.image);
     if (ex.image_right) s.add(ex.image_right);
     if (ex.image_3d) s.add(ex.image_3d);
+    if (ex.image_bence) s.add(ex.image_bence);
   }
   return s;
 }
 
-// Képkészlet: "classic" (image) vagy "3d" (image_3d, ahol van). Ugyanaz a szabály,
-// mint az időzítőben (index.html, exerciseImage): hiányzó 3D képnél a klasszikus látszik.
+// Képkészletek (modellek): tartalék-sorrend és felirat. Másolat: lib/data-schema.mjs
+// IMAGE_SET_DEFS; ugyanaz a szabály, mint az időzítőben (index.html, stepImage).
+const IMAGE_SET_INFO = {
+  '3d': { label: 'Luca', fallback: ['image_3d', 'image'] },
+  bence: { label: 'Bence', fallback: ['image_bence', 'image_3d', 'image'] },
+  classic: { label: 'Klasszikus', fallback: ['image'] },
+};
 // Médiafájl URL-je a tartalom-hashsel (`?v=<hash>`, build-data.mjs): hosszan gyorsítótárazható,
 // egy lecserélt fájl mégis frissül. Hash nélkül (pl. most feltöltött fájl) a sima útvonal.
 function assetUrl(p){
   const v = p && data && data.asset_versions && data.asset_versions[p];
   return v ? p + '?v=' + v : p;
 }
-function imageSet(){ return (data && data.constants && data.constants.image_set === '3d') ? '3d' : 'classic'; }
+function imageSet(){
+  const v = data && data.constants && data.constants.image_set;
+  return Object.prototype.hasOwnProperty.call(IMAGE_SET_INFO, v) ? v : 'classic';
+}
 function exImage(ex, right){
-  if (imageSet() === '3d' && ex.image_3d) return ex.image_3d;
-  return right ? (ex.image_right || ex.image) : ex.image;
+  for (const field of IMAGE_SET_INFO[imageSet()].fallback){
+    const path = field === 'image' && right ? (ex.image_right || ex.image) : ex[field];
+    if (path) return path;
+  }
+  return undefined;
 }
 
 // Szabad kép-útvonalat választ egy alapnév köré (ütközésnél rövid utótag). A már a
@@ -846,7 +878,7 @@ function renderRight(){
       const ex = data.exercises[item.exerciseId];
       if (!ex){ warnings.push(`Hiányzó gyakorlat-hivatkozás: ${item.exerciseId}`); return; }
       (ex.equipment||[]).forEach(e => equipmentSet.add(e));
-      if (!ex.image && !ex.image_3d && !ex.legacy_pose_a) warnings.push(`Nincs kép/ábra: ${ex.name}`);
+      if (!ex.image && !ex.image_3d && !ex.image_bence && !ex.legacy_pose_a) warnings.push(`Nincs kép/ábra: ${ex.name}`);
       if (!ex.description) warnings.push(`Hiányzó leírás: ${ex.name}`);
       if (k === 'main' && Array.isArray(item.variants)){
         item.variants.forEach(vid => {
@@ -1239,7 +1271,7 @@ function openExerciseEditor(exerciseId, addToCurrentBlockAfterSave){
   $('#exModal').classList.add('open');
 }
 
-// Egy kép-mező (klasszikus `image` vagy `image_3d`) a gyakorlat-szerkesztőben:
+// Egy kép-mező (`image`, `image_3d` vagy `image_bence`) a gyakorlat-szerkesztőben:
 // előnézet, törlés, feltöltés és kézi útvonal. A régi fájlok sosem törlődnek, csak az útvonal.
 function imageField(f, d, field, label, suffix){
   f.appendChild(el('label','', label));
@@ -1253,13 +1285,16 @@ function imageField(f, d, field, label, suffix){
   previewWrap.appendChild(previewImg);
   const info = el('span','', cur
     ? (staged ? (cur + ' · feltöltve, mentéskor commitolódik (~' + Math.round(staged.size / 1024) + ' KB)') : cur)
-    : (field === 'image_3d' ? 'Nincs 3D kép – a 3D készletben a klasszikus kép látszik.' : 'Nincs saját kép – az időzítőben egyelőre a helykitöltő jelenik meg.'));
+    : ({
+        image_3d: 'Nincs Luca-kép – Lucánál a klasszikus kép látszik.',
+        image_bence: 'Nincs Bence-kép – Bencénél a Luca- vagy a klasszikus kép látszik.',
+      }[field] || 'Nincs klasszikus kép – a klasszikus nézetben a helykitöltő jelenik meg.'));
   info.style.cssText = 'font-size:11.5px; color:var(--text-dim); flex:1; word-break:break-all;';
   previewWrap.appendChild(info);
   if (cur){
     const clearBtn = document.createElement('button'); clearBtn.type = 'button'; clearBtn.className = 'btn small';
     clearBtn.textContent = 'Törlés';
-    clearBtn.onclick = () => { pendingImages.delete(cur); d[field] = field === 'image_3d' ? undefined : ''; renderExerciseForm(); };
+    clearBtn.onclick = () => { pendingImages.delete(cur); d[field] = field === 'image' ? '' : undefined; renderExerciseForm(); };
     previewWrap.appendChild(clearBtn);
   }
   f.appendChild(previewWrap);
@@ -1282,7 +1317,7 @@ function imageField(f, d, field, label, suffix){
   const manualI = document.createElement('input'); manualI.type='text'; manualI.value = cur && !pendingImages.has(cur) ? cur : '';
   manualI.placeholder = 'vagy add meg kézzel: images/fajlnev.webp';
   manualI.style.marginTop = '6px';
-  manualI.oninput = () => { d[field] = manualI.value || (field === 'image_3d' ? undefined : ''); };
+  manualI.oninput = () => { d[field] = manualI.value || (field === 'image' ? '' : undefined); };
   f.appendChild(manualI);
 }
 
@@ -1360,7 +1395,8 @@ function renderExerciseForm(){
   mk('Időtartam (mp) – csak bemelegítés/levezetés blokkban kötelező', durI);
 
   imageField(f, d, 'image', 'Klasszikus kép', '');
-  imageField(f, d, 'image_3d', '3D kép', '-3d');
+  imageField(f, d, 'image_3d', 'Luca kép (3D)', '-3d');
+  imageField(f, d, 'image_bence', 'Bence kép (3D)', '-bence');
 
   const refI = document.createElement('input'); refI.type='text'; refI.value = d.source_reference || '';
   refI.placeholder = 'pl. darebee.com forrás link';
@@ -1493,10 +1529,11 @@ function exerciseCard(id, ex){
     if (staged) img.src = staged;
     else if (path){ img.src = assetUrl(path); img.onerror = fallback; }
     else fallback();
+    img.onclick = () => { if (!img.classList.contains('noimg')) openZoom(img.src, ex.name); };
     imgs.appendChild(img);
   };
   addImg(exImage(ex));
-  if (ex.image_right && !(imageSet() === '3d' && ex.image_3d)) addImg(ex.image_right);
+  if (ex.image_right && exImage(ex) === ex.image) addImg(ex.image_right);
   card.appendChild(imgs);
 
   card.appendChild(T('div', 'ec-name', ex.name));
@@ -1854,10 +1891,28 @@ document.querySelectorAll('#imgSet button').forEach(b => b.onclick = () => {
   data.constants.image_set = b.dataset.set;
   setDirty(true);
   renderImageSet(); renderLeft(); renderLibraryPanel(); renderExercisesView();
-  toast(b.dataset.set === '3d'
-    ? 'Képek: 3D (ahol nincs 3D kép, a klasszikus látszik). A Mentéssel kerül élesbe.'
-    : 'Képek: klasszikus. A Mentéssel kerül élesbe.');
+  toast('Alapértelmezett modell: ' + IMAGE_SET_INFO[b.dataset.set].label + '. A Mentéssel kerül élesbe.');
 });
+
+/* ---------- Nagyított mozgókép ---------- */
+let zoomPushed = false;   // history bejegyzés a telefon "vissza" gombjához
+function openZoom(src, name){
+  if (!$('#zoom').hidden) return;
+  $('#zoomImg').src = src;
+  $('#zoomName').textContent = name;
+  $('#zoom').hidden = false;
+  try{ history.pushState({ zoom: true }, ''); zoomPushed = true; } catch(e){ zoomPushed = false; }
+}
+function closeZoom(){
+  if ($('#zoom').hidden) return;
+  const back = zoomPushed;
+  $('#zoom').hidden = true;
+  zoomPushed = false;
+  if (back){ try{ history.back(); } catch(e){} }
+}
+$('#zoom').onclick = closeZoom;
+window.addEventListener('keydown', e => { if (e.key === 'Escape') closeZoom(); });
+window.addEventListener('popstate', () => { $('#zoom').hidden = true; zoomPushed = false; });
 
 $('#btnReload').onclick = () => {
   if (dirty && !confirm('Nem mentett módosításaid vannak. Elveted őket és újratöltöd a szervertől?')) return;

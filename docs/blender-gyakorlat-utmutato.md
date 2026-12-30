@@ -1,6 +1,7 @@
 # Útmutató: új gyakorlat-animáció készítése Blenderben
 
 Az első gyakorlat (macskateve, 2026-11-13–14) tapasztalatai alapján.
+Egyoldalas gyorslista: [blender-fo-szabalyok.md](blender-fo-szabalyok.md).
 Minden új gyakorlatnál ezt a listát kell végigjárni, a „Kért javítások” részt pedig
 **pontról pontra, kifejezetten** ellenőrizni, mielőtt bármit megmutatunk vagy feltöltünk.
 
@@ -200,27 +201,27 @@ Minden a Blenderen belül történik, más program nem kell.
    - A `.blend` fájlba szövegként be van töltve.
 3. A kész fájl beépítése: lásd az alábbi *Beépítés* részt (a régi képet **nem** írjuk felül).
 
-### Beépítés: képkészlet (a régi állóképek megmaradnak)
+### Beépítés: modellek (a régi állóképek megmaradnak)
 
-Minden gyakorlatnak két képe lehet: a **klasszikus** (`image`, a régi állókép) és a **3D**
-(`image_3d`, a renderelt animáció). A kettő közül a `data/constants.json` `image_set` értéke
-(`"classic"` vagy `"3d"`) dönt; a szerkesztő fejlécében a **Képek: Klasszikus | 3D** kapcsolóval
-állítható, a Mentés commitolja. Ahol egy gyakorlatnak nincs 3D képe, a klasszikus látszik, így a
-régi képek bármikor visszaválthatók.
+Minden gyakorlatnak három képe lehet: a **klasszikus** (`image`, a régi állókép), **Luca**
+(`image_3d`) és **Bence** (`image_bence`) renderelt animációja. Az alapértelmezést a
+`data/constants.json` `image_set` értéke adja (`"classic"`, `"3d"` = Luca, `"bence"`); a szerkesztő
+fejlécében állítható. Az edzés appban a menü **Modell** gombjaival készülékenként felülírható.
+Ahol egy készletben nincs kép, a következő látszik (Bence → Luca → klasszikus).
 
 1. A kész `.webp`-ket az **eredeti nevükkel** az `images-incoming/` mappába kell tölteni
    (commit + push a `dev` ágra, vagy a GitHub „Add file → Upload files" funkciójával).
-2. A párosítást és a beépítést a `scripts/match-3d-images.mjs` végzi:
+2. A párosítást és a beépítést a `scripts/match-3d-images.mjs` végzi; a `--set` adja a modellt
+   (alapból Luca, `3d`):
    ```
-   node scripts/match-3d-images.mjs                      # javaslat kiírása, nem módosít
-   node scripts/match-3d-images.mjs --write mapping.json # mentés átnézésre (a bizonytalanok üresek)
-   node scripts/match-3d-images.mjs --apply mapping.json # beépítés: images/<gyakorlat-id>-3d.webp + image_3d
+   node scripts/match-3d-images.mjs --set bence                      # javaslat, nem módosít
+   node scripts/match-3d-images.mjs --set bence --write mapping.json # mentés átnézésre
+   node scripts/match-3d-images.mjs --set bence --apply mapping.json # images/<gyakorlat-id>-bence.webp + image_bence
    ```
    A fájlnév ékezet- és kötőjel-érzéketlenül egyezhet a gyakorlat id-jével, nevével vagy a régi
-   képfájl nevével. A beépítés a fájlt `images/<gyakorlat-id>-3d.webp` néven az `images/` mappába
-   teszi, és beírja az `image_3d` mezőt; a régi `image` és a régi fájl érintetlen.
-3. `node scripts/build-data.mjs`, majd commit. Egy-egy kép a szerkesztő gyakorlat-ablakában, a
-   **3D kép** mezőben is feltölthető (animált képre 3 MB-os korláttal).
+   képfájl nevével. A többi képmező és fájl érintetlen.
+3. `node scripts/build-data.mjs`, majd commit. Egy-egy kép a szerkesztő gyakorlat-ablakában is
+   feltölthető (animált képre 3 MB-os korláttal).
 
 **Méret:** 800×800 képpont, 24 fps, 5 s: kb. 2 MB. A mostani állóképek 20–60 kB-osak.
 Ha ez sok, csökkenthető a felbontás (pl. 600×600) vagy a minőség.

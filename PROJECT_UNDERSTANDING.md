@@ -72,7 +72,7 @@ constants: { work_sec, rest_sec, quick_rest_sec, round_rest_sec, prep_sec,
 exercises: {
   "<slug-id>": {
     name, category ("warmup"|"main"|"cooldown"), equipment: [],
-    description, image, image_3d?, duration_sec?, subtitle?, quick_rest_default,
+    description, image, image_3d?, image_bence?, duration_sec?, subtitle?, quick_rest_default,
     mirror, sided, side_labels?: {left, right}, description_switch?,
     image_right?, muscle_groups: [...],
     legacy_pose_a/b? (old inline SVG stick-figure poses, superseded by images),
@@ -191,15 +191,28 @@ is missing, the app falls back to live speech.
   (the row is dropped / the variant chain gets shorter; the first remaining variant becomes the
   base). Replacement candidates keep the chain's `sided` consistency. Nothing is committed until
   Save; image and `audio/` files are not deleted automatically.
-- **Image sets (classic ↔ 3D)**: an exercise can carry `image` (the classic still, never deleted) and
-  `image_3d` (the rendered animated WebP, file name `images/<exercise-id>-3d.webp`). `constants.image_set`
-  (`"classic"` default | `"3d"`) selects which one shows; where an exercise has no `image_3d` the classic image
-  shows, and if there is none either, `images/default.webp`. The rule lives in `exerciseImage()` (`index.html`) and
-  `exImage()` (`szerkeszto.html`). The editor header has a **Képek: Klasszikus | 3D** switch (saved with the dataset)
-  and the exercise dialog has two image fields. The editor never overwrites a file already in the repo
-  (`images_on_disk` list in the generated `trainings.json`). Bulk import: put the renders (any file names) into
-  `images-incoming/`, run `node scripts/match-3d-images.mjs` (suggest / `--write mapping.json` / `--apply mapping.json`);
-  see `docs/blender-gyakorlat-utmutato.md`. Animated 3D images are 1–5 MB each (`images-incoming/` ≈ 100 MB).
+- **Image sets / models (Luca, Bence, Klasszikus)**: an exercise can carry `image` (classic still, never deleted),
+  `image_3d` (**Luca**, set id `3d`, `images/<id>-3d.webp`) and `image_bence` (**Bence**, set id `bence`,
+  `images/<id>-bence.webp`). Fallback when a set has no image: Bence → Luca → classic; Luca → classic; then
+  `images/default.webp`. The table is `IMAGE_SET_DEFS` in `lib/data-schema.mjs`, copied into `index.html`
+  (`IMAGE_FALLBACK` / `stepImage()`) and `szerkeszto.html` (`IMAGE_SET_INFO` / `exImage()`) — change all three together.
+- **Choosing the model**: `constants.image_set` (`"classic"` default | `"3d"` | `"bence"`) is the default for
+  everyone (editor header switch **Képek: Luca | Bence | Klasszikus**, saved with the dataset). In the timer the side
+  menu has **Modell** buttons that override it per device (`localStorage['edzes-modell']`); it can be changed
+  mid-workout because queue steps carry all paths (`imgs`) and resolve them at render time.
+- **Enlarged view**: tapping the card image in the timer (or a card image in the editor's Gyakorlatok view) opens a
+  full-screen overlay (`#zoom`), closed by tap, ✕, Esc or the phone's back button (a `history` entry is pushed).
+  In the timer it follows phase changes.
+- **Importing renders**: the editor's exercise dialog has one image field per set and never overwrites a file already
+  in the repo (`images_on_disk` in the generated `trainings.json`). Bulk: put the renders (any file names) into
+  `images-incoming/`, run `node scripts/match-3d-images.mjs [--set bence]` (suggest / `--write mapping.json` /
+  `--apply mapping.json`); see `docs/blender-gyakorlat-utmutato.md`. The Bence renders were recompressed to WebP
+  quality 75 before import (800×800, same timing; 230 MB → 110 MB). Luca's set is ~100 MB.
+- **App icon**: `icons/icon.svg` (timer ring + bird-dog figure) is the source; the PNGs (`apple-touch-icon` 180,
+  `icon-192`, `icon-512`, `favicon-32`) are renders of it. `icons/manifest.webmanifest` uses `display: browser`
+  on purpose (standalone mode was not tested with the iOS audio handling).
+  The favicon and the apple-touch-icon are inlined as `data:` URIs in both HTML files (the site requires a Netlify
+  team login, and iOS fetches icon files without it) - after changing the icon, re-inline them.
 - **Caching of images/audio**: `netlify.toml` gives `/images/*` and `/audio/*` a one-year `immutable` Cache-Control.
   To keep replaced files fresh, `scripts/build-data.mjs` hashes every file in `images/` and `audio/`
   (`asset_versions: { "images/x.webp": "<8 hex>" }` in the generated `trainings.json`) and the apps request

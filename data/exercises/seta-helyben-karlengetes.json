@@ -10,5 +10,6 @@
   "muscle_groups": [
     "teljes-test"
   ],
-  "image_3d": "images/seta-helyben-karlengetes-3d.webp"
+  "image_3d": "images/seta-helyben-karlengetes-3d.webp",
+  "image_bence": "images/seta-helyben-karlengetes-bence.webp"
 }

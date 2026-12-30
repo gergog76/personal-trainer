@@ -5,6 +5,7 @@
   "description": "Döntsd a fejed jobbra (fül a jobb váll felé), a jobb kezeddel finoman, óvatosan húzd lefelé a fejed egy kicsit. Nyújtást érzel a bal nyak-váll oldalon.",
   "image": "images/felsotrapeznyujtas.webp",
   "image_3d": "images/felso-trapez-nyujtas-3d.webp",
+  "image_bence": "images/felso-trapez-nyujtas-bence.webp",
   "duration_sec": 45,
   "quick_rest_default": false,
   "mirror": false,

@@ -5,6 +5,7 @@
   "description": "Bal karod az ajtófélfán, dőlj enyhén előre a testeddel, amíg érzed a mellkasod nyúlását a bal oldalon.",
   "image": "images/mellizomnyujtasajtofelfaban.webp",
   "image_3d": "images/mellizom-nyujtas-ajtofelfaban-3d.webp",
+  "image_bence": "images/mellizom-nyujtas-ajtofelfaban-bence.webp",
   "duration_sec": 45,
   "quick_rest_default": false,
   "mirror": false,

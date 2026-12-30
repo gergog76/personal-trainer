@@ -5,6 +5,7 @@
   "description": "Kezed a csípődön, körözz a csípőddel az óramutató járásával megegyező irányba, kis-közepes amplitúdóval, kényelmes tartományban.",
   "image": "images/csipokorzes.webp",
   "image_3d": "images/csipokorzes-oramutato-jarasaval-megegyezoen-3d.webp",
+  "image_bence": "images/csipokorzes-oramutato-jarasaval-megegyezoen-bence.webp",
   "duration_sec": 20,
   "quick_rest_default": false,
   "mirror": false,

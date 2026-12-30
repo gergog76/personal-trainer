@@ -6,6 +6,7 @@
   "subtitle": "izometrikus",
   "image": "images/oldalranyomas.webp",
   "image_3d": "images/oldalra-nyomas-3d.webp",
+  "image_bence": "images/oldalra-nyomas-bence.webp",
   "quick_rest_default": false,
   "mirror": true,
   "legacy_pose_a": "<circle cx=\"40\" cy=\"14\" r=\"6\"/><path d=\"M40 20 L40 60\"/><path d=\"M40 24 L28 16 L32 10\"/>",
