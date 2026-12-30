@@ -211,6 +211,8 @@ is missing, the app falls back to live speech.
 - **App icon**: `icons/icon.svg` (timer ring + bird-dog figure) is the source; the PNGs (`apple-touch-icon` 180,
   `icon-192`, `icon-512`, `favicon-32`) are renders of it. `icons/manifest.webmanifest` uses `display: browser`
   on purpose (standalone mode was not tested with the iOS audio handling).
+  The favicon and the apple-touch-icon are inlined as `data:` URIs in both HTML files (the site requires a Netlify
+  team login, and iOS fetches icon files without it) - after changing the icon, re-inline them.
 - **Caching of images/audio**: `netlify.toml` gives `/images/*` and `/audio/*` a one-year `immutable` Cache-Control.
   To keep replaced files fresh, `scripts/build-data.mjs` hashes every file in `images/` and `audio/`
   (`asset_versions: { "images/x.webp": "<8 hex>" }` in the generated `trainings.json`) and the apps request
