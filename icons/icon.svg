@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#12201B"/>
+  <!-- időzítő-gyűrű -->
+  <circle cx="256" cy="256" r="180" fill="none" stroke="#2E4A3C" stroke-width="36"/>
+  <circle cx="256" cy="256" r="180" fill="none" stroke="#8FBF9F" stroke-width="36" stroke-linecap="round" stroke-dasharray="848.2 1131.0" transform="rotate(-90 256 256)"/>
+  <!-- bird-dog tartás (derékbarát gyakorlat) -->
+  <g transform="translate(0 -12)">
+    <g fill="none" stroke="#F2F5F1" stroke-linecap="round" stroke-linejoin="round">
+      <path stroke-width="42" d="M204 260 L292 260"/>
+      <path stroke-width="32" d="M204 262 L204 338 M204 260 L126 234 M292 262 L294 338 L336 338 M292 260 L388 238"/>
+    </g>
+    <circle cx="188" cy="208" r="29" fill="#F2F5F1"/>
+  </g>
+</svg>

@@ -208,6 +208,9 @@ is missing, the app falls back to live speech.
   `images-incoming/`, run `node scripts/match-3d-images.mjs [--set bence]` (suggest / `--write mapping.json` /
   `--apply mapping.json`); see `docs/blender-gyakorlat-utmutato.md`. The Bence renders were recompressed to WebP
   quality 75 before import (800×800, same timing; 230 MB → 110 MB). Luca's set is ~100 MB.
+- **App icon**: `icons/icon.svg` (timer ring + bird-dog figure) is the source; the PNGs (`apple-touch-icon` 180,
+  `icon-192`, `icon-512`, `favicon-32`) are renders of it. `icons/manifest.webmanifest` uses `display: browser`
+  on purpose (standalone mode was not tested with the iOS audio handling).
 - **Caching of images/audio**: `netlify.toml` gives `/images/*` and `/audio/*` a one-year `immutable` Cache-Control.
   To keep replaced files fresh, `scripts/build-data.mjs` hashes every file in `images/` and `audio/`
   (`asset_versions: { "images/x.webp": "<8 hex>" }` in the generated `trainings.json`) and the apps request
