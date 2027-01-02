@@ -18,10 +18,8 @@
         "quickRest": true
       },
       {
-        "exerciseId": "csipohajlito-bemozgatas"
-      },
-      {
-        "exerciseId": "macska-teve-mozgas"
+        "exerciseId": "macska-teve-mozgas",
+        "durationOverride": 60
       }
     ],
     "main": [
@@ -29,39 +27,49 @@
         "exerciseId": "bird-dog"
       },
       {
-        "exerciseId": "dead-bug"
-      },
-      {
-        "exerciseId": "csipoemeles"
-      },
-      {
         "exerciseId": "oldalso-plank",
         "sided": true
       },
       {
-        "exerciseId": "fekvotamasz"
+        "exerciseId": "dead-bug"
       },
       {
         "exerciseId": "plank"
       },
       {
-        "exerciseId": "hegymaszo"
+        "exerciseId": "csipoemeles-labdaval"
       },
       {
-        "exerciseId": "sekely-guggolas"
+        "exerciseId": "terdek-oldaladolese-labdaval"
+      },
+      {
+        "exerciseId": "fekvotamasz"
+      },
+      {
+        "exerciseId": "terd-boka-nyitogatas"
+      },
+      {
+        "exerciseId": "hegymaszo"
       }
     ],
     "cooldown": [
-      {
-        "exerciseId": "gyerekpoz"
-      },
       {
         "exerciseId": "galamb-gyakorlat",
         "sided": true
       },
       {
-        "exerciseId": "csipohajlito-nyujtas",
-        "sided": true
+        "exerciseId": "gyerekpoz"
+      }
+    ],
+    "roundRest": [
+      {
+        "exerciseId": "allbehuzas-allva"
+      },
+      {
+        "exerciseId": "fal-angyal"
+      },
+      {
+        "exerciseId": "fali-terdhuzas-mellkashoz"
       }
     ]
   }
